@@ -38,7 +38,9 @@ const round = (value: number): number => {
 const clamp = (value: number): number => Math.min(props.max, Math.max(props.min, value));
 const format = (value: number): string =>
   props.precision > 0 ? value.toFixed(props.precision) : String(value);
-const display = computed(() => (editing.value ? draft.value : format(clamp(round(internal.value)))));
+const display = computed(() =>
+  editing.value ? draft.value : format(clamp(round(internal.value))),
+);
 
 const locked = computed(() => props.disabled || props.readonly);
 const decreaseDisabled = computed(() => locked.value);

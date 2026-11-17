@@ -1,6 +1,6 @@
 {
   "name": "@uilo/kit-stepper",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Uilo 前端基础库 UStepper 步进器",
   "type": "module",
   "main": "./dist/index.js",
@@ -39,10 +39,10 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.49.1",
-    "@uilo/cli-config": "^0.1.0",
+    "@uilo/cli-config": "^0.1.1",
     "@uilo/cli-docs": "^0.1.0",
     "@uilo/cli-rules": "^0.1.0",
-    "@uilo/lint-config": "^0.1.0",
+    "@uilo/lint-config": "^0.1.1",
     "@uilo/test-utils": "^0.1.0",
     "@vitejs/plugin-vue": "^5.2.1",
     "@vitest/browser": "2.1.9",
