@@ -1,4 +1,4 @@
-# @uilo/kit-stepper — 组件子项目规则
+# @uilo/kit-input-number — 组件子项目规则
 
 > 共用规则：`docs/agents/AGENTS.md`；前端共享规则：`docs/agents/frontend/`。
 > 本文件只写本组件的定位、命令与差异，不复制通用规则。
@@ -6,8 +6,8 @@
 
 ## 定位
 
-- 包名：`@uilo/kit-stepper`
-- 组件：`UStepper`，分类：`form`
+- 包名：`@uilo/kit-input-number`
+- 组件：`UInputNumber`，分类：`form`
 - 文档：`README.md` / `README.en.md` 由 `pnpm docs:gen` 生成，禁止手改。
 
 ## 命令

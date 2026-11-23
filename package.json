@@ -1,7 +1,7 @@
 {
-  "name": "@uilo/kit-stepper",
+  "name": "@uilo/kit-input-number",
   "version": "0.1.1",
-  "description": "Uilo 前端基础库 UStepper 步进器",
+  "description": "Uilo 前端基础库 UInputNumber 数字输入框",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -40,8 +40,10 @@
   "devDependencies": {
     "@playwright/test": "^1.49.1",
     "@uilo/cli-config": "^0.1.1",
-    "@uilo/cli-docs": "^0.1.0",
+    "@uilo/cli-docs": "^0.1.2",
     "@uilo/cli-rules": "^0.1.0",
+    "@uilo/kit-config": "^0.1.1",
+    "@uilo/kit-icon": "^0.1.1",
     "@uilo/lint-config": "^0.1.1",
     "@uilo/test-utils": "^0.1.0",
     "@vitejs/plugin-vue": "^5.2.1",
@@ -71,10 +73,14 @@
   "prettier": "@uilo/lint-config/prettier",
   "repository": {
     "type": "git",
-    "url": "https://github.com/UiloOrg/kit-stepper.git"
+    "url": "https://github.com/UiloOrg/kit-input-number.git"
   },
   "publishConfig": {
     "registry": "http://localhost:4873",
     "access": "restricted"
+  },
+  "dependencies": {
+    "@uilo/kit-tokens": "^0.1.1",
+    "@uilo/kit-style": "^0.1.0"
   }
 }

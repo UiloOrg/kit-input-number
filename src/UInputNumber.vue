@@ -1,0 +1,424 @@
+<script setup lang="ts">
+import { useUiloLocale } from '@uilo/kit-config';
+import { UIcon } from '@uilo/kit-icon';
+import { computed, onBeforeUnmount, ref, watch } from 'vue';
+
+import type { Emits, Props, Slots } from './input-number.types';
+
+const props = withDefaults(defineProps<Props>(), {
+  modelValue: 0,
+  min: 0,
+  max: 100,
+  step: 1,
+  stepStrictly: false,
+  disabled: false,
+  readonly: false,
+  clearable: false,
+  size: 'md',
+  controls: true,
+  controlsPosition: 'both',
+  placeholder: '',
+  valueOnClear: null,
+  increaseLabel: '增加',
+  decreaseLabel: '减少',
+});
+const emit = defineEmits<Emits>();
+defineSlots<Slots>();
+
+const { locale } = useUiloLocale();
+
+const internal = ref<number | null>(0);
+const draft = ref('');
+const editing = ref(false);
+let repeatDelay: ReturnType<typeof setTimeout> | null = null;
+let repeatTimer: ReturnType<typeof setInterval> | null = null;
+
+watch(
+  () => props.modelValue,
+  (value) => {
+    if (editing.value) return;
+    internal.value = typeof value === 'number' && Number.isFinite(value) ? value : null;
+  },
+  { immediate: true },
+);
+
+const decimalsOf = (value: number): number => {
+  const text = String(value);
+  const index = text.indexOf('.');
+  return index < 0 ? 0 : text.length - index - 1;
+};
+const resolvedPrecision = computed(() => props.precision ?? decimalsOf(props.step));
+
+const round = (value: number): number => {
+  const factor = 10 ** resolvedPrecision.value;
+  return Math.round(value * factor) / factor;
+};
+const clamp = (value: number): number => Math.min(props.max, Math.max(props.min, value));
+const quantize = (value: number): number => {
+  if (!props.stepStrictly || props.step === 0) return value;
+  return Math.round(value / props.step) * props.step;
+};
+const format = (value: number): string =>
+  resolvedPrecision.value > 0 ? value.toFixed(resolvedPrecision.value) : String(value);
+const display = computed(() =>
+  editing.value ? draft.value : internal.value === null ? '' : format(clamp(round(internal.value))),
+);
+
+const locked = computed(() => props.disabled || props.readonly);
+const hasValue = computed(() =>
+  editing.value ? draft.value.trim() !== '' : internal.value !== null,
+);
+
+const valueOnClear = (): number | null => {
+  if (props.valueOnClear === 'min') return props.min;
+  if (props.valueOnClear === 'max') return props.max;
+  return props.valueOnClear;
+};
+
+const commit = (value: number | null): void => {
+  if (locked.value) return;
+  if (value === null) {
+    if (internal.value === null) return;
+    internal.value = null;
+    emit('update:modelValue', null);
+    emit('change', null);
+    return;
+  }
+  if (value > props.max) emit('overlimit', 'max');
+  if (value < props.min) emit('overlimit', 'min');
+  const next = clamp(round(quantize(value)));
+  if (next === internal.value) return;
+  internal.value = next;
+  emit('update:modelValue', next);
+  emit('change', next);
+};
+
+const increase = (): void => {
+  if (internal.value === null) {
+    commit(props.min);
+    return;
+  }
+  commit(internal.value + props.step);
+};
+const decrease = (): void => {
+  if (internal.value === null) {
+    commit(props.min);
+    return;
+  }
+  commit(internal.value - props.step);
+};
+
+const clear = (): void => {
+  draft.value = '';
+  editing.value = false;
+  commit(valueOnClear());
+};
+
+const onInput = (event: Event): void => {
+  editing.value = true;
+  draft.value = (event.target as HTMLInputElement).value;
+};
+const commitDraft = (): void => {
+  if (!editing.value) return;
+  const text = draft.value.trim();
+  editing.value = false;
+  if (text === '') {
+    commit(valueOnClear());
+    return;
+  }
+  const parsed = Number(text.replace(',', '.'));
+  if (Number.isNaN(parsed)) {
+    draft.value = '';
+    return;
+  }
+  commit(parsed);
+};
+const onKeydown = (event: KeyboardEvent): void => {
+  if (event.key === 'ArrowUp') {
+    event.preventDefault();
+    increase();
+  } else if (event.key === 'ArrowDown') {
+    event.preventDefault();
+    decrease();
+  } else if (event.key === 'Enter') {
+    event.preventDefault();
+    commitDraft();
+  }
+};
+
+const stopRepeat = (): void => {
+  if (repeatDelay !== null) {
+    clearTimeout(repeatDelay);
+    repeatDelay = null;
+  }
+  if (repeatTimer !== null) {
+    clearInterval(repeatTimer);
+    repeatTimer = null;
+  }
+};
+const startRepeat = (direction: 'increase' | 'decrease'): void => {
+  if (locked.value) return;
+  stopRepeat();
+  const run = direction === 'increase' ? increase : decrease;
+  repeatDelay = setTimeout(() => {
+    run();
+    repeatTimer = setInterval(run, 70);
+  }, 360);
+};
+
+onBeforeUnmount(stopRepeat);
+</script>
+
+<template>
+  <div
+    class="u-input-number"
+    :class="[
+      `u-input-number--${size}`,
+      `u-input-number--controls-${controlsPosition}`,
+      { 'is-disabled': disabled, 'is-readonly': readonly },
+    ]"
+  >
+    <button
+      v-if="controls && controlsPosition === 'both'"
+      class="u-input-number__control"
+      type="button"
+      :disabled="locked"
+      :aria-label="decreaseLabel"
+      @click="decrease"
+      @pointerdown="startRepeat('decrease')"
+      @pointerup="stopRepeat"
+      @pointerleave="stopRepeat"
+      @pointercancel="stopRepeat"
+    >
+      <UIcon name="minus" size="sm" />
+    </button>
+    <input
+      :id="id"
+      class="u-input-number__input"
+      type="text"
+      inputmode="decimal"
+      role="spinbutton"
+      :name="name"
+      :value="display"
+      :placeholder="placeholder"
+      :aria-label="ariaLabel"
+      :aria-valuemin="min"
+      :aria-valuemax="max"
+      v-bind="internal === null ? {} : { 'aria-valuenow': internal }"
+      :disabled="disabled"
+      :readonly="readonly"
+      @input="onInput"
+      @change="commitDraft"
+      @blur="
+        commitDraft();
+        emit('blur', $event);
+      "
+      @focus="emit('focus', $event)"
+      @keydown="onKeydown"
+    />
+    <button
+      v-if="clearable && hasValue && !disabled && !readonly"
+      type="button"
+      class="u-input-number__clear"
+      :aria-label="clearLabel || locale.common.clear"
+      @click="clear"
+    >
+      <UIcon name="close" size="sm" />
+    </button>
+    <span v-if="$slots.suffix" class="u-input-number__suffix"><slot name="suffix" /></span>
+    <button
+      v-if="controls && controlsPosition === 'both'"
+      class="u-input-number__control"
+      type="button"
+      :disabled="locked"
+      :aria-label="increaseLabel"
+      @click="increase"
+      @pointerdown="startRepeat('increase')"
+      @pointerup="stopRepeat"
+      @pointerleave="stopRepeat"
+      @pointercancel="stopRepeat"
+    >
+      <UIcon name="plus" size="sm" />
+    </button>
+    <span v-if="controls && controlsPosition === 'right'" class="u-input-number__controls">
+      <button
+        class="u-input-number__control u-input-number__control--step"
+        type="button"
+        :disabled="locked"
+        :aria-label="increaseLabel"
+        @click="increase"
+        @pointerdown="startRepeat('increase')"
+        @pointerup="stopRepeat"
+        @pointerleave="stopRepeat"
+        @pointercancel="stopRepeat"
+      >
+        <UIcon name="chevron-up" size="sm" />
+      </button>
+      <button
+        class="u-input-number__control u-input-number__control--step"
+        type="button"
+        :disabled="locked"
+        :aria-label="decreaseLabel"
+        @click="decrease"
+        @pointerdown="startRepeat('decrease')"
+        @pointerup="stopRepeat"
+        @pointerleave="stopRepeat"
+        @pointercancel="stopRepeat"
+      >
+        <UIcon name="chevron-down" size="sm" />
+      </button>
+    </span>
+  </div>
+</template>
+
+<style scoped>
+.u-input-number {
+  display: inline-flex;
+  align-items: stretch;
+  overflow: hidden;
+  border: 1px solid var(--uilo-color-border-input);
+  border-radius: var(--uilo-radius-md);
+  background: var(--uilo-color-bg-surface);
+  color: var(--uilo-color-text-primary);
+}
+
+.u-input-number--sm {
+  height: var(--uilo-control-height-sm);
+}
+
+.u-input-number--md {
+  height: var(--uilo-control-height-md);
+}
+
+.u-input-number--lg {
+  height: var(--uilo-control-height-lg);
+}
+
+.u-input-number:hover {
+  border-color: var(--uilo-color-border-strong);
+}
+
+.u-input-number:focus-within {
+  border-color: var(--uilo-color-action-primary);
+  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-focus-ring);
+  outline-offset: 1px;
+}
+
+.u-input-number.is-disabled {
+  background: var(--uilo-color-bg-subtle);
+  color: var(--uilo-color-text-disabled);
+  cursor: not-allowed;
+}
+
+.u-input-number__control {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--uilo-space-8);
+  padding: 0;
+  border: 0;
+  background: var(--uilo-color-bg-accent);
+  color: var(--uilo-color-text-secondary);
+  line-height: var(--uilo-line-height-none);
+  cursor: pointer;
+}
+
+.u-input-number--sm .u-input-number__control {
+  width: var(--uilo-space-6);
+}
+
+.u-input-number--lg .u-input-number__control {
+  width: var(--uilo-space-10);
+}
+
+.u-input-number__control:hover:not(:disabled) {
+  background: var(--uilo-color-bg-subtle);
+  color: var(--uilo-color-text-primary);
+}
+
+.u-input-number__control:active:not(:disabled) {
+  background: var(--uilo-color-border-subtle);
+}
+
+.u-input-number__control:disabled {
+  background: var(--uilo-color-bg-subtle);
+  color: var(--uilo-color-text-disabled);
+  cursor: not-allowed;
+}
+
+.u-input-number__input {
+  flex: 1;
+  min-width: calc(var(--uilo-space-8) + var(--uilo-space-4));
+  height: 100%;
+  padding: 0 var(--uilo-space-2);
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font-family: var(--uilo-font-sans);
+  font-size: var(--uilo-font-size-13);
+  text-align: center;
+}
+
+.u-input-number--sm .u-input-number__input {
+  font-size: var(--uilo-font-size-12);
+}
+
+.u-input-number--lg .u-input-number__input {
+  font-size: var(--uilo-font-size-14);
+}
+
+.u-input-number__input::placeholder {
+  color: var(--uilo-color-text-muted);
+}
+
+.u-input-number__clear {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  margin-left: var(--uilo-space-1);
+  padding: 0;
+  border: 0;
+  border-radius: var(--uilo-radius-full);
+  background: transparent;
+  color: var(--uilo-color-text-muted);
+  cursor: pointer;
+}
+
+.u-input-number__clear:hover {
+  background: var(--uilo-color-bg-subtle);
+  color: var(--uilo-color-text-primary);
+}
+
+.u-input-number__suffix {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  padding-right: var(--uilo-space-2);
+  color: var(--uilo-color-text-muted);
+  font-size: var(--uilo-font-size-12);
+}
+
+.u-input-number__controls {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-self: stretch;
+  border-left: 1px solid var(--uilo-color-border-default);
+}
+
+.u-input-number__control--step {
+  flex: 1;
+  width: var(--uilo-space-6);
+  border-left: 0;
+  background: transparent;
+}
+
+.u-input-number__control--step + .u-input-number__control--step {
+  border-top: 1px solid var(--uilo-color-border-default);
+}
+</style>

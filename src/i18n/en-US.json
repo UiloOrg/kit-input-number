@@ -1,6 +1,6 @@
 {
-  "meta.title": "Stepper",
-  "meta.description": "Increment a number by a fixed step with bounds, precision and keyboard support.",
+  "meta.title": "Number input",
+  "meta.description": "Numeric input with configurable step, precision, bounds and optional controls on one or both sides.",
   "props.modelValue": "Current value.",
   "props.min": "Minimum value.",
   "props.max": "Maximum value.",
@@ -13,5 +13,13 @@
   "props.increaseLabel": "Accessible name of the increase control.",
   "props.decreaseLabel": "Accessible name of the decrease control.",
   "examples.BasicDemo": "Basic and bounded usage",
-  "examples.StatesDemo": "Precision, disabled and readonly"
+  "examples.StatesDemo": "Precision, disabled and readonly",
+  "props.controlsPosition": "Control placement: both sides or stacked on the right.",
+  "props.stepStrictly": "Only allow multiples of step.",
+  "props.valueOnClear": "Value to restore when cleared; null keeps it empty.",
+  "props.placeholder": "Placeholder text when empty.",
+  "props.ariaLabel": "Accessible name of the input.",
+  "props.clearable": "Show a clear button when a value is present; clearing applies valueOnClear.",
+  "props.clearLabel": "Accessible name for the clear button; defaults to the current locale label.",
+  "examples.FeaturesDemo": "Step and precision"
 }

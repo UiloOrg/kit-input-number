@@ -1,4 +1,4 @@
-# UStepper Stepper
+# UInputNumber InputNumber
 
 > Auto-generated. Edit TSDoc in `src/*.types.ts` or `src/meta.ts`, then run `pnpm docs:gen`.
 
@@ -10,13 +10,13 @@ Increment a number by a fixed step with bounds, precision and keyboard support.
 ## Install
 
 ```bash
-pnpm add @uilo/kit-stepper
+pnpm add @uilo/kit-input-number
 ```
 
 Import styles：
 
 ```ts
-import '@uilo/kit-stepper/style.css';
+import '@uilo/kit-input-number/style.css';
 ```
 
 ## Usage
@@ -25,7 +25,7 @@ import '@uilo/kit-stepper/style.css';
 <script setup lang="ts">
 import { ref } from 'vue';
 
-import { UStepper } from '@uilo/kit-stepper';
+import { UInputNumber } from '@uilo/kit-input-number';
 
 const count = ref(2);
 const bounded = ref(5);
@@ -33,8 +33,8 @@ const bounded = ref(5);
 
 <template>
   <div class="example-row">
-    <UStepper v-model="count" :max="10" />
-    <UStepper v-model="bounded" :min="1" :max="9" />
+    <UInputNumber v-model="count" :max="10" />
+    <UInputNumber v-model="bounded" :min="1" :max="9" />
   </div>
 </template>
 
@@ -52,19 +52,19 @@ const bounded = ref(5);
 
 ### Props
 
-| Prop             | Type          | Default  | Description                              |
-| ---------------- | ------------- | -------- | ---------------------------------------- |
-| `modelValue?`    | `number`      | `0`      | Current value.                           |
-| `min?`           | `number`      | `0`      | Minimum value.                           |
-| `max?`           | `number`      | `100`    | Maximum value.                           |
-| `step?`          | `number`      | `1`      | Increment step.                          |
-| `precision?`     | `number`      | `0`      | Decimal precision.                       |
-| `disabled?`      | `boolean`     | `false`  | Disabled state.                          |
-| `readonly?`      | `boolean`     | `false`  | Readonly state.                          |
-| `size?`          | `StepperSize` | `'md'`   | Size token.                              |
-| `controls?`      | `boolean`     | `true`   | Show increment and decrement controls.   |
-| `increaseLabel?` | `string`      | `'增加'` | Accessible name of the increase control. |
-| `decreaseLabel?` | `string`      | `'减少'` | Accessible name of the decrease control. |
+| Prop             | Type              | Default  | Description                              |
+| ---------------- | ----------------- | -------- | ---------------------------------------- |
+| `modelValue?`    | `number`          | `0`      | Current value.                           |
+| `min?`           | `number`          | `0`      | Minimum value.                           |
+| `max?`           | `number`          | `100`    | Maximum value.                           |
+| `step?`          | `number`          | `1`      | Increment step.                          |
+| `precision?`     | `number`          | `0`      | Decimal precision.                       |
+| `disabled?`      | `boolean`         | `false`  | Disabled state.                          |
+| `readonly?`      | `boolean`         | `false`  | Readonly state.                          |
+| `size?`          | `InputNumberSize` | `'md'`   | Size token.                              |
+| `controls?`      | `boolean`         | `true`   | Show increment and decrement controls.   |
+| `increaseLabel?` | `string`          | `'增加'` | Accessible name of the increase control. |
+| `decreaseLabel?` | `string`          | `'减少'` | Accessible name of the decrease control. |
 
 ### Events
 
