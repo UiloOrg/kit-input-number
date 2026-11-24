@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useUiloLocale } from '@uilo/kit-config';
+import { useComponentSize, useUiloLocale } from '@uilo/kit-config';
 import { UIcon } from '@uilo/kit-icon';
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
 
@@ -14,7 +14,6 @@ const props = withDefaults(defineProps<Props>(), {
   disabled: false,
   readonly: false,
   clearable: false,
-  size: 'md',
   controls: true,
   controlsPosition: 'both',
   placeholder: '',
@@ -26,6 +25,7 @@ const emit = defineEmits<Emits>();
 defineSlots<Slots>();
 
 const { locale } = useUiloLocale();
+const size = useComponentSize(props, ['sm', 'md', 'lg']);
 
 const internal = ref<number | null>(0);
 const draft = ref('');

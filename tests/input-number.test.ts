@@ -1,3 +1,5 @@
+import { UiloConfigProvider } from '@uilo/kit-config';
+import { h } from 'vue';
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
 
@@ -169,5 +171,13 @@ describe('UInputNumber', () => {
     await input(wrapper).trigger('blur');
     expect(wrapper.emitted('focus')).toHaveLength(1);
     expect(wrapper.emitted('blur')).toHaveLength(1);
+  });
+
+  it('未显式传 size 时跟随全局配置', () => {
+    const wrapper = mount(UiloConfigProvider, {
+      props: { config: { size: 'lg' } },
+      slots: { default: () => h(UInputNumber, { modelValue: 1 }) },
+    });
+    expect(wrapper.find('.u-input-number').classes()).toContain('u-input-number--lg');
   });
 });
