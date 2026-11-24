@@ -8,7 +8,7 @@
   "props.precision": "Decimal precision.",
   "props.disabled": "Disabled state.",
   "props.readonly": "Readonly state.",
-  "props.size": "Size token.",
+  "props.size": "Size token; falls back to the global config, then md.",
   "props.controls": "Show increment and decrement controls.",
   "props.increaseLabel": "Accessible name of the increase control.",
   "props.decreaseLabel": "Accessible name of the decrease control.",

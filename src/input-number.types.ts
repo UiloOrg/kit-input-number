@@ -69,9 +69,9 @@ export interface Props {
    */
   clearLabel?: string;
   /**
-   * 尺寸档位。
+   * 尺寸档位；未传入时跟随全局配置，未配置回退 md。
    * @default 'md'
-   * @en Size token.
+   * @en Size token; falls back to the global config, then md.
    */
   size?: InputNumberSize;
   /**
