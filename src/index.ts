@@ -3,4 +3,4 @@ export type {
   Emits as InputNumberEmits,
   Props as InputNumberProps,
   InputNumberSize,
-} from './input-number.types';
+} from './UInputNumber.vue';

@@ -23,7 +23,7 @@
 
 ## 强制
 
-- 中文是唯一源：TSDoc 与 `src/meta.ts` 写中文；英文只写 `src/i18n/en-US.json`。
+- 中文是唯一源：TSDoc 写中文；中文文案写 `src/i18n/zh-CN.json`，英文写 `src/i18n/en-US.json`；必要元数据（`name`/`since`/`examplesOrder`）在 `package.json` 的 `uilo`。
 - 每个示例提供 `<ExampleKey>.en-US.vue`；中英文示例结构一致，只翻译可见文案。
 - 值必须经 `min/max/step/precision` 归一化后再发出；越界只发 `overlimit`，不得写出界值。
 - `role="spinbutton"`、`aria-valuemin/max/now` 与上下方向键必须可用；禁用/只读时不得变更。

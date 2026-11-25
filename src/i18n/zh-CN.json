@@ -1,3 +1,5 @@
 {
+  "meta.title": "数字输入框",
+  "meta.description": "按固定步长增减数值，支持边界、精度与键盘操作。",
   "examples.FeaturesDemo": "步进与精度"
 }
