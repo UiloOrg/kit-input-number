@@ -1,22 +1,22 @@
-# UInputNumber 数字输入框
+# UInputNumber Number input
 
-简体中文 | [English](https://github.com/UiloOrg/kit-input-number/blob/main/README.en.md)
+English | [简体中文](https://github.com/UiloOrg/kit-input-number/blob/main/README.zh-CN.md)
 
-> 自动生成，请修改 `src/*.types.ts`（或组件 `<script>` 块）的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
+> Auto-generated. Edit TSDoc in `src/*.types.ts` (or the component `<script>` block) or `src/meta.ts`, then run `pnpm docs:gen`.
 
-按固定步长增减数值，支持边界、精度与键盘操作。
+Numeric input with configurable step, precision, bounds and optional controls on one or both sides.
 
-- 分类：表单
-- 起始版本：0.1.0
-- 仓库：[UiloOrg/kit-input-number](https://github.com/UiloOrg/kit-input-number)
+- Category：Form
+- Since：0.1.0
+- Repository：[UiloOrg/kit-input-number](https://github.com/UiloOrg/kit-input-number)
 
-## 安装
+## Install
 
 ```bash
 pnpm add @uilo/kit-input-number
 ```
 
-## 使用
+## Usage
 
 ```vue
 <script setup lang="ts">
@@ -31,11 +31,11 @@ const bounded = ref(5);
 <template>
   <div class="example-row">
     <section class="demo-item">
-      <h3 class="demo-item__title">溢出限制</h3>
+      <h3 class="demo-item__title">Overflow limit</h3>
       <UInputNumber v-model="count" :max="10" />
     </section>
     <section class="demo-item">
-      <h3 class="demo-item__title">超限提示</h3>
+      <h3 class="demo-item__title">Limit hint</h3>
       <UInputNumber v-model="bounded" :min="1" :max="9" />
     </section>
   </div>
@@ -66,56 +66,56 @@ const bounded = ref(5);
 </style>
 ```
 
-## 示例
+## Examples
 
-- `BasicDemo.vue`：基础用法
-- `FeaturesDemo.vue`：步进与精度
-- `StatesDemo.vue`：状态
+- `BasicDemo.en-US.vue`: Basic and bounded usage
+- `FeaturesDemo.en-US.vue`: Step and precision
+- `StatesDemo.en-US.vue`: Precision, disabled and readonly
 
 ## API
 
-### 属性
+### Props
 
-| 属性                | 类型                          | 默认值                    | 说明                                            |
-| ------------------- | ----------------------------- | ------------------------- | ----------------------------------------------- |
-| `modelValue?`       | `number \| null`              | `0`                       | 当前值；null 表示空值。                         |
-| `min?`              | `number`                      | `0`                       | 最小值。                                        |
-| `max?`              | `number`                      | `100`                     | 最大值。                                        |
-| `step?`             | `number`                      | `1`                       | 每次增减的步长。                                |
-| `stepStrictly?`     | `boolean`                     | `false`                   | 只允许 step 的整数倍。                          |
-| `precision?`        | `number`                      | `—`                       | 小数位数；未指定时按 step 推导。                |
-| `disabled?`         | `boolean`                     | `false`                   | 是否禁用。                                      |
-| `readonly?`         | `boolean`                     | `false`                   | 是否只读。                                      |
-| `clearable?`        | `boolean`                     | `false`                   | 有值时显示清空按钮，清空按 valueOnClear 回填。  |
-| `clearLabel?`       | `string`                      | `内置“清除”（随 locale）` | 清空按钮的无障碍名称。                          |
-| `size?`             | `InputNumberSize`             | `'md'`                    | 尺寸档位；未传入时跟随全局配置，未配置回退 md。 |
-| `controls?`         | `boolean`                     | `true`                    | 是否显示增减按钮。                              |
-| `controlsPosition?` | `InputNumberControlsPosition` | `'both'`                  | 增减按钮位置。                                  |
-| `placeholder?`      | `string`                      | `—`                       | 空值时的占位文本。                              |
-| `valueOnClear?`     | `InputNumberValueOnClear`     | `null`                    | 清空输入时回填的值；null 表示保持为空。         |
-| `id?`               | `string`                      | `—`                       | 原生 id，用于 label 关联。                      |
-| `name?`             | `string`                      | `—`                       | 原生 name，用于表单提交。                       |
-| `ariaLabel?`        | `string`                      | `—`                       | 输入框的无障碍名称。                            |
-| `increaseLabel?`    | `string`                      | `'增加'`                  | 增加按钮的可访问名称。                          |
-| `decreaseLabel?`    | `string`                      | `'减少'`                  | 减少按钮的可访问名称。                          |
+| Prop                | Type                          | Default                   | Description                                                                 |
+| ------------------- | ----------------------------- | ------------------------- | --------------------------------------------------------------------------- |
+| `modelValue?`       | `number \| null`              | `0`                       | Current value.                                                              |
+| `min?`              | `number`                      | `0`                       | Minimum value.                                                              |
+| `max?`              | `number`                      | `100`                     | Maximum value.                                                              |
+| `step?`             | `number`                      | `1`                       | Increment step.                                                             |
+| `stepStrictly?`     | `boolean`                     | `false`                   | Only allow multiples of step.                                               |
+| `precision?`        | `number`                      | `—`                       | Decimal precision.                                                          |
+| `disabled?`         | `boolean`                     | `false`                   | Disabled state.                                                             |
+| `readonly?`         | `boolean`                     | `false`                   | Readonly state.                                                             |
+| `clearable?`        | `boolean`                     | `false`                   | Show a clear button when a value is present; clearing applies valueOnClear. |
+| `clearLabel?`       | `string`                      | `内置“清除”（随 locale）` | Accessible name for the clear button; defaults to the current locale label. |
+| `size?`             | `InputNumberSize`             | `'md'`                    | Size token; falls back to the global config, then md.                       |
+| `controls?`         | `boolean`                     | `true`                    | Show increment and decrement controls.                                      |
+| `controlsPosition?` | `InputNumberControlsPosition` | `'both'`                  | Control placement: both sides or stacked on the right.                      |
+| `placeholder?`      | `string`                      | `—`                       | Placeholder text when empty.                                                |
+| `valueOnClear?`     | `InputNumberValueOnClear`     | `null`                    | Value to restore when cleared; null keeps it empty.                         |
+| `id?`               | `string`                      | `—`                       | —                                                                           |
+| `name?`             | `string`                      | `—`                       | —                                                                           |
+| `ariaLabel?`        | `string`                      | `—`                       | Accessible name of the input.                                               |
+| `increaseLabel?`    | `string`                      | `'增加'`                  | Accessible name of the increase control.                                    |
+| `decreaseLabel?`    | `string`                      | `'减少'`                  | Accessible name of the decrease control.                                    |
 
-### 事件
+### Events
 
-| 事件                | 参数                          | 说明                           |
-| ------------------- | ----------------------------- | ------------------------------ |
-| `update:modelValue` | `[value: number \| null]`     | 值变化；null 表示空值。        |
-| `change`            | `[value: number \| null]`     | 值变化（与 update 同时触发）。 |
-| `overlimit`         | `[direction: 'min' \| 'max']` | 达到上/下边界。                |
-| `focus`             | `[event: FocusEvent]`         | 获得焦点。                     |
-| `blur`              | `[event: FocusEvent]`         | 失去焦点。                     |
+| Event               | Payload                       | Description |
+| ------------------- | ----------------------------- | ----------- |
+| `update:modelValue` | `[value: number \| null]`     | —           |
+| `change`            | `[value: number \| null]`     | —           |
+| `overlimit`         | `[direction: 'min' \| 'max']` | —           |
+| `focus`             | `[event: FocusEvent]`         | —           |
+| `blur`              | `[event: FocusEvent]`         | —           |
 
-### 插槽
+### Slots
 
-| 插槽     | 参数 | 说明                                             |
-| -------- | ---- | ------------------------------------------------ |
-| `suffix` | —    | 输入框与增减按钮之间的内容，例如单位或操作按钮。 |
+| Slot     | Payload | Description                                                           |
+| -------- | ------- | --------------------------------------------------------------------- |
+| `suffix` | —       | Content between the field and the controls, e.g. a unit or an action. |
 
-### 类型定义
+### Type definitions
 
 #### `InputNumberSize`
 
