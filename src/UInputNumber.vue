@@ -1,11 +1,20 @@
 <script lang="ts">
-/** 数字输入框尺寸档位。 */
+/**
+ * 数字输入框尺寸档位。
+ * @en Number input size.
+ */
 export type InputNumberSize = 'sm' | 'md' | 'lg';
 
-/** 增减按钮位置：两侧（默认）或输入框右侧堆叠。 */
+/**
+ * 增减按钮位置：两侧（默认）或输入框右侧堆叠。
+ * @en Stepper button placement: both sides (default) or stacked on the right.
+ */
 export type InputNumberControlsPosition = 'both' | 'right';
 
-/** 清空输入时回填的值。 */
+/**
+ * 清空输入时回填的值。
+ * @en Value restored when the input is cleared.
+ */
 export type InputNumberValueOnClear = number | 'min' | 'max' | null;
 
 /** 数字输入框属性。 */
@@ -66,6 +75,7 @@ export interface Props {
   /**
    * 清空按钮的无障碍名称。
    * @default 内置“清除”（随 locale）
+   * @defaultEn Built-in "Clear" (locale-aware)
    * @en Accessible name for the clear button; defaults to the current locale label.
    */
   clearLabel?: string;
@@ -104,12 +114,14 @@ export interface Props {
   /**
    * 增加按钮的可访问名称。
    * @default '增加'
+   * @defaultEn 'Increase'
    * @en Accessible name of the increase control.
    */
   increaseLabel?: string;
   /**
    * 减少按钮的可访问名称。
    * @default '减少'
+   * @defaultEn 'Decrease'
    * @en Accessible name of the decrease control.
    */
   decreaseLabel?: string;
