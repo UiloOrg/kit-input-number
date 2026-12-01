@@ -1,5 +1,8 @@
 {
   "meta.title": "数字输入框",
-  "meta.description": "按固定步长增减数值，支持边界、精度与键盘操作。",
-  "examples.FeaturesDemo": "步进与精度"
+  "meta.description": "按固定步长增减数值，支持边界、精度、对齐、校验、表单属性与键盘操作。",
+  "examples.BasicDemo": "基础与边界",
+  "examples.StatesDemo": "边界状态",
+  "examples.FeaturesDemo": "步进、精度与外观",
+  "examples.AccessibilityDemo": "对齐、前缀与可访问性"
 }

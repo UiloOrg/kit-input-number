@@ -4,7 +4,7 @@
 
 > 自动生成，请修改组件 `<script>` 块的 TSDoc、`src/i18n/*.json` 文案或 `package.json` 的 `uilo` 后运行 `pnpm docs:gen`。
 
-按固定步长增减数值，支持边界、精度与键盘操作。
+按固定步长增减数值，支持边界、精度、对齐、校验、表单属性与键盘操作。
 
 - 分类：表单
 - 起始版本：0.1.0
@@ -25,7 +25,7 @@ import { UInputNumber } from '@uilo/kit-input-number';
 
 ## 示例
 
-### 基础用法
+### 基础与边界
 
 ```vue
 <script setup lang="ts">
@@ -75,7 +75,64 @@ const bounded = ref(5);
 </style>
 ```
 
-### 步进与精度
+### 边界状态
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue';
+
+import { UInputNumber } from '@uilo/kit-input-number';
+
+const price = ref(1.5);
+</script>
+
+<template>
+  <div class="example-row">
+    <section class="demo-item">
+      <h3 class="demo-item__title">溢出限制</h3>
+      <UInputNumber v-model="price" :step="0.5" :precision="1" :min="0" :max="99" />
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">基础数值</h3>
+      <UInputNumber :model-value="3" disabled />
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">步进数值</h3>
+      <UInputNumber :model-value="3" readonly />
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">精度数值</h3>
+      <UInputNumber :model-value="3" controls />
+    </section>
+  </div>
+</template>
+
+<style scoped>
+.example-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--uilo-space-4);
+}
+
+.demo-item {
+  display: grid;
+  justify-items: start;
+  flex: 1 1 100%;
+  gap: var(--uilo-space-2);
+  min-width: 0;
+}
+
+.demo-item__title {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-medium);
+}
+</style>
+```
+
+### 步进、精度与外观
 
 ```vue
 <script setup lang="ts">
@@ -236,7 +293,7 @@ const unit = ref(3);
 </style>
 ```
 
-### 状态
+### 对齐、前缀与可访问性
 
 ```vue
 <script setup lang="ts">
@@ -244,44 +301,66 @@ import { ref } from 'vue';
 
 import { UInputNumber } from '@uilo/kit-input-number';
 
-const price = ref(1.5);
+const amount = ref(128.5);
+const invalid = ref(0);
+const start = ref(3);
+const center = ref(3);
+const end = ref(3);
 </script>
 
 <template>
-  <div class="example-row">
+  <div class="demo">
     <section class="demo-item">
-      <h3 class="demo-item__title">溢出限制</h3>
-      <UInputNumber v-model="price" :step="0.5" :precision="1" :min="0" :max="99" />
+      <h3 class="demo-item__title">前缀与右对齐</h3>
+      <UInputNumber
+        v-model="amount"
+        :step="0.5"
+        :precision="2"
+        :max="9999"
+        align="end"
+        aria-label="金额"
+        increase-label="增加金额"
+        decrease-label="减少金额"
+      >
+        <template #prefix>¥</template>
+      </UInputNumber>
     </section>
     <section class="demo-item">
-      <h3 class="demo-item__title">基础数值</h3>
-      <UInputNumber :model-value="3" disabled />
+      <h3 class="demo-item__title">校验与描述</h3>
+      <label id="number-label" class="demo-label" for="number-field">数量</label>
+      <UInputNumber
+        id="number-field"
+        v-model="invalid"
+        name="quantity"
+        required
+        invalid
+        aria-labelledby="number-label"
+        aria-describedby="number-hint"
+      />
+      <p id="number-hint" class="demo-hint">数量必须在 0 到 100 之间。</p>
     </section>
     <section class="demo-item">
-      <h3 class="demo-item__title">步进数值</h3>
-      <UInputNumber :model-value="3" readonly />
-    </section>
-    <section class="demo-item">
-      <h3 class="demo-item__title">精度数值</h3>
-      <UInputNumber :model-value="3" controls />
+      <h3 class="demo-item__title">对齐方式</h3>
+      <div class="demo-row">
+        <UInputNumber v-model="start" align="start" inputmode="numeric" aria-label="左对齐" />
+        <UInputNumber v-model="center" align="center" aria-label="居中" />
+        <UInputNumber v-model="end" align="end" aria-label="右对齐" />
+      </div>
     </section>
   </div>
 </template>
 
 <style scoped>
-.example-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+.demo {
+  display: grid;
   gap: var(--uilo-space-4);
+  max-width: 420px;
 }
 
 .demo-item {
   display: grid;
   justify-items: start;
-  flex: 1 1 100%;
   gap: var(--uilo-space-2);
-  min-width: 0;
 }
 
 .demo-item__title {
@@ -290,6 +369,25 @@ const price = ref(1.5);
   font-size: var(--uilo-font-size-13);
   font-weight: var(--uilo-font-weight-medium);
 }
+
+.demo-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--uilo-space-2);
+}
+
+.demo-label {
+  color: var(--uilo-color-text-primary);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-medium);
+}
+
+.demo-hint {
+  margin: 0;
+  color: var(--uilo-color-text-muted);
+  font-size: var(--uilo-font-size-12);
+}
 </style>
 ```
 
@@ -297,28 +395,34 @@ const price = ref(1.5);
 
 ### 属性
 
-| 属性                | 类型                          | 默认值                    | 说明                                            |
-| ------------------- | ----------------------------- | ------------------------- | ----------------------------------------------- |
-| `modelValue?`       | `number \| null`              | `0`                       | 当前值；null 表示空值。                         |
-| `min?`              | `number`                      | `0`                       | 最小值。                                        |
-| `max?`              | `number`                      | `100`                     | 最大值。                                        |
-| `step?`             | `number`                      | `1`                       | 每次增减的步长。                                |
-| `stepStrictly?`     | `boolean`                     | `false`                   | 只允许 step 的整数倍。                          |
-| `precision?`        | `number`                      | `—`                       | 小数位数；未指定时按 step 推导。                |
-| `disabled?`         | `boolean`                     | `false`                   | 是否禁用。                                      |
-| `readonly?`         | `boolean`                     | `false`                   | 是否只读。                                      |
-| `clearable?`        | `boolean`                     | `false`                   | 有值时显示清空按钮，清空按 valueOnClear 回填。  |
-| `clearLabel?`       | `string`                      | `内置“清除”（随 locale）` | 清空按钮的无障碍名称。                          |
-| `size?`             | `InputNumberSize`             | `'md'`                    | 尺寸档位；未传入时跟随全局配置，未配置回退 md。 |
-| `controls?`         | `boolean`                     | `true`                    | 是否显示增减按钮。                              |
-| `controlsPosition?` | `InputNumberControlsPosition` | `'both'`                  | 增减按钮位置。                                  |
-| `placeholder?`      | `string`                      | `—`                       | 空值时的占位文本。                              |
-| `valueOnClear?`     | `InputNumberValueOnClear`     | `null`                    | 清空输入时回填的值；null 表示保持为空。         |
-| `id?`               | `string`                      | `—`                       | 原生 id，用于 label 关联。                      |
-| `name?`             | `string`                      | `—`                       | 原生 name，用于表单提交。                       |
-| `ariaLabel?`        | `string`                      | `—`                       | 输入框的无障碍名称。                            |
-| `increaseLabel?`    | `string`                      | `'增加'`                  | 增加按钮的可访问名称。                          |
-| `decreaseLabel?`    | `string`                      | `'减少'`                  | 减少按钮的可访问名称。                          |
+| 属性                | 类型                                                                                  | 默认值                    | 说明                                            |
+| ------------------- | ------------------------------------------------------------------------------------- | ------------------------- | ----------------------------------------------- |
+| `modelValue?`       | `number \| null`                                                                      | `0`                       | 当前值；null 表示空值。                         |
+| `min?`              | `number`                                                                              | `0`                       | 最小值。                                        |
+| `max?`              | `number`                                                                              | `100`                     | 最大值。                                        |
+| `step?`             | `number`                                                                              | `1`                       | 每次增减的步长。                                |
+| `stepStrictly?`     | `boolean`                                                                             | `false`                   | 只允许 step 的整数倍。                          |
+| `precision?`        | `number`                                                                              | `—`                       | 小数位数；未指定时按 step 推导。                |
+| `disabled?`         | `boolean`                                                                             | `false`                   | 是否禁用。                                      |
+| `readonly?`         | `boolean`                                                                             | `false`                   | 是否只读。                                      |
+| `clearable?`        | `boolean`                                                                             | `false`                   | 有值时显示清空按钮，清空按 valueOnClear 回填。  |
+| `clearLabel?`       | `string`                                                                              | `内置“清除”（随 locale）` | 清空按钮的无障碍名称。                          |
+| `size?`             | `InputNumberSize`                                                                     | `'md'`                    | 尺寸档位；未传入时跟随全局配置，未配置回退 md。 |
+| `controls?`         | `boolean`                                                                             | `true`                    | 是否显示增减按钮。                              |
+| `controlsPosition?` | `InputNumberControlsPosition`                                                         | `'both'`                  | 增减按钮位置。                                  |
+| `placeholder?`      | `string`                                                                              | `—`                       | 空值时的占位文本。                              |
+| `align?`            | `'start' \| 'center' \| 'end'`                                                        | `'center'`                | 文本对齐方式。                                  |
+| `inputmode?`        | `'none' \| 'text' \| 'tel' \| 'url' \| 'email' \| 'numeric' \| 'decimal' \| 'search'` | `'decimal'`               | 原生 inputmode。                                |
+| `required?`         | `boolean`                                                                             | `false`                   | 是否必填。                                      |
+| `ariaLabelledby?`   | `string`                                                                              | `—`                       | 关联可见标签的 id。                             |
+| `ariaDescribedby?`  | `string`                                                                              | `—`                       | 关联提示或错误文本的 id。                       |
+| `invalid?`          | `boolean`                                                                             | `false`                   | 错误态，写入 aria-invalid。                     |
+| `valueOnClear?`     | `InputNumberValueOnClear`                                                             | `null`                    | 清空输入时回填的值；null 表示保持为空。         |
+| `id?`               | `string`                                                                              | `—`                       | 原生 id，用于 label 关联。                      |
+| `name?`             | `string`                                                                              | `—`                       | 原生 name，用于表单提交。                       |
+| `ariaLabel?`        | `string`                                                                              | `—`                       | 输入框的无障碍名称。                            |
+| `increaseLabel?`    | `string`                                                                              | `'增加'`                  | 增加按钮的可访问名称。                          |
+| `decreaseLabel?`    | `string`                                                                              | `'减少'`                  | 减少按钮的可访问名称。                          |
 
 ### 事件
 
@@ -330,10 +434,21 @@ const price = ref(1.5);
 | `focus`             | `[event: FocusEvent]`         | 获得焦点。                     |
 | `blur`              | `[event: FocusEvent]`         | 失去焦点。                     |
 
+### 实例方法
+
+| 方法     | 类型                       | 说明           |
+| -------- | -------------------------- | -------------- |
+| `root`   | `HTMLElement \| null`      | 根元素。       |
+| `input`  | `HTMLInputElement \| null` | 原生输入元素。 |
+| `focus`  | `() => void`               | 聚焦。         |
+| `blur`   | `() => void`               | 失焦。         |
+| `select` | `() => void`               | 选中输入内容。 |
+
 ### 插槽
 
 | 插槽     | 参数 | 说明                                             |
 | -------- | ---- | ------------------------------------------------ |
+| `prefix` | —    | 输入框左侧内容，例如货币符号。                   |
 | `suffix` | —    | 输入框与增减按钮之间的内容，例如单位或操作按钮。 |
 
 ### 类型定义

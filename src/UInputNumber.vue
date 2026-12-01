@@ -17,6 +17,8 @@ export type InputNumberControlsPosition = 'both' | 'right';
  */
 export type InputNumberValueOnClear = number | 'min' | 'max' | null;
 
+const UPDATE_MODEL_EVENT = 'update:modelValue' as const;
+
 /** 数字输入框属性。 */
 export interface Props {
   /**
@@ -100,6 +102,40 @@ export interface Props {
   /** 空值时的占位文本。 */
   placeholder?: string;
   /**
+   * 文本对齐方式。
+   * @default 'center'
+   * @en Text alignment.
+   */
+  align?: 'start' | 'center' | 'end';
+  /**
+   * 原生 inputmode。
+   * @default 'decimal'
+   * @en Native inputmode.
+   */
+  inputmode?: 'none' | 'text' | 'tel' | 'url' | 'email' | 'numeric' | 'decimal' | 'search';
+  /**
+   * 是否必填。
+   * @default false
+   * @en Whether required.
+   */
+  required?: boolean;
+  /**
+   * 关联可见标签的 id。
+   * @en Id of the visible label.
+   */
+  ariaLabelledby?: string;
+  /**
+   * 关联提示或错误文本的 id。
+   * @en Id of the hint or error text.
+   */
+  ariaDescribedby?: string;
+  /**
+   * 错误态，写入 aria-invalid。
+   * @default false
+   * @en Invalid state, sets aria-invalid.
+   */
+  invalid?: boolean;
+  /**
    * 清空输入时回填的值；null 表示保持为空。
    * @default null
    * @en Value to restore when cleared; null keeps it empty.
@@ -144,17 +180,38 @@ export interface Emits {
 /** 数字输入框插槽。 */
 export interface Slots {
   /**
+   * 输入框左侧内容，例如货币符号。
+   * @en Leading content inside the field, e.g. a currency symbol.
+   */
+  prefix: () => unknown;
+  /**
    * 输入框与增减按钮之间的内容，例如单位或操作按钮。
    * @en Content between the field and the controls, e.g. a unit or an action.
    */
   suffix: () => unknown;
+}
+
+/** 数字输入框实例。 */
+export interface Expose {
+  /** 根元素。 */
+  root: HTMLElement | null;
+  /** 原生输入元素。 */
+  input: HTMLInputElement | null;
+  /** 聚焦。 */
+  focus: () => void;
+  /** 失焦。 */
+  blur: () => void;
+  /** 选中输入内容。 */
+  select: () => void;
 }
 </script>
 
 <script setup lang="ts">
 import { useComponentSize, useUiloLocale } from '@uilo/kit-config';
 import { UIcon } from '@uilo/kit-icon';
-import { computed, onBeforeUnmount, ref, watch } from 'vue';
+import { computed, nextTick, onBeforeUnmount, ref, useAttrs, watch } from 'vue';
+
+import type { HTMLAttributes } from 'vue';
 
 const props = withDefaults(defineProps<Props>(), {
   modelValue: 0,
@@ -168,14 +225,34 @@ const props = withDefaults(defineProps<Props>(), {
   controls: true,
   controlsPosition: 'both',
   placeholder: '',
+  align: 'center',
+  inputmode: 'decimal',
+  required: false,
+  ariaLabelledby: '',
+  ariaDescribedby: '',
+  invalid: false,
   valueOnClear: null,
   increaseLabel: '增加',
   decreaseLabel: '减少',
 });
 const emit = defineEmits<Emits>();
+defineOptions({ inheritAttrs: false });
 defineSlots<Slots>();
 
 const { locale } = useUiloLocale();
+const attrs = useAttrs();
+const root = ref<HTMLElement>();
+const inputRef = ref<HTMLInputElement>();
+const rootAttrs = computed(() => ({
+  class: attrs.class as HTMLAttributes['class'],
+  style: attrs.style as HTMLAttributes['style'],
+}));
+const controlAttrs = computed(() => {
+  const rest = { ...attrs };
+  delete rest.class;
+  delete rest.style;
+  return rest;
+});
 const size = useComponentSize(props, ['sm', 'md', 'lg']);
 
 const internal = ref<number | null>(0);
@@ -231,7 +308,7 @@ const commit = (value: number | null): void => {
   if (value === null) {
     if (internal.value === null) return;
     internal.value = null;
-    emit('update:modelValue', null);
+    emit(UPDATE_MODEL_EVENT, null);
     emit('change', null);
     return;
   }
@@ -240,7 +317,7 @@ const commit = (value: number | null): void => {
   const next = clamp(round(quantize(value)));
   if (next === internal.value) return;
   internal.value = next;
-  emit('update:modelValue', next);
+  emit(UPDATE_MODEL_EVENT, next);
   emit('change', next);
 };
 
@@ -263,7 +340,14 @@ const clear = (): void => {
   draft.value = '';
   editing.value = false;
   commit(valueOnClear());
+  void nextTick(() => inputRef.value?.focus());
 };
+
+const focus = (): void => inputRef.value?.focus();
+const blur = (): void => inputRef.value?.blur();
+const select = (): void => inputRef.value?.select();
+
+defineExpose({ root, input: inputRef, focus, blur, select });
 
 const onInput = (event: Event): void => {
   editing.value = true;
@@ -322,11 +406,14 @@ onBeforeUnmount(stopRepeat);
 
 <template>
   <div
+    v-bind="rootAttrs"
+    ref="root"
     class="u-input-number"
     :class="[
       `u-input-number--${size}`,
       `u-input-number--controls-${controlsPosition}`,
-      { 'is-disabled': disabled, 'is-readonly': readonly },
+      `u-input-number--align-${align}`,
+      { 'is-disabled': disabled, 'is-readonly': readonly, 'is-invalid': invalid },
     ]"
   >
     <button
@@ -343,19 +430,27 @@ onBeforeUnmount(stopRepeat);
     >
       <UIcon name="minus" size="sm" />
     </button>
+    <span v-if="$slots.prefix" class="u-input-number__prefix"><slot name="prefix" /></span>
     <input
+      v-bind="controlAttrs"
       :id="id"
+      ref="inputRef"
       class="u-input-number__input"
       type="text"
-      inputmode="decimal"
+      :inputmode="inputmode"
       role="spinbutton"
-      :name="name"
+      :name="name || undefined"
       :value="display"
       :placeholder="placeholder"
-      :aria-label="ariaLabel"
+      :aria-label="ariaLabel || undefined"
+      :aria-labelledby="ariaLabelledby || undefined"
+      :aria-describedby="ariaDescribedby || undefined"
+      :aria-invalid="invalid ? 'true' : undefined"
+      :aria-required="required ? 'true' : undefined"
+      :required="required"
       :aria-valuemin="min"
       :aria-valuemax="max"
-      v-bind="internal === null ? {} : { 'aria-valuenow': internal }"
+      :aria-valuenow="internal === null ? undefined : internal"
       :disabled="disabled"
       :readonly="readonly"
       @input="onInput"
@@ -445,7 +540,7 @@ onBeforeUnmount(stopRepeat);
   height: var(--uilo-control-height-lg);
 }
 
-.u-input-number:hover {
+.u-input-number:hover:not(.is-disabled) {
   border-color: var(--uilo-color-border-strong);
 }
 
@@ -453,6 +548,10 @@ onBeforeUnmount(stopRepeat);
   border-color: var(--uilo-color-action-primary);
   outline: var(--uilo-focus-ring-width) solid var(--uilo-color-focus-ring);
   outline-offset: 1px;
+}
+
+.u-input-number.is-invalid {
+  border-color: var(--uilo-color-state-danger);
 }
 
 .u-input-number.is-disabled {
@@ -498,6 +597,15 @@ onBeforeUnmount(stopRepeat);
   cursor: not-allowed;
 }
 
+.u-input-number__prefix {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  padding-left: var(--uilo-space-2);
+  color: var(--uilo-color-text-muted);
+  font-size: var(--uilo-font-size-12);
+}
+
 .u-input-number__input {
   flex: 1;
   min-width: calc(var(--uilo-space-8) + var(--uilo-space-4));
@@ -518,6 +626,14 @@ onBeforeUnmount(stopRepeat);
 
 .u-input-number--lg .u-input-number__input {
   font-size: var(--uilo-font-size-14);
+}
+
+.u-input-number--align-start .u-input-number__input {
+  text-align: start;
+}
+
+.u-input-number--align-end .u-input-number__input {
+  text-align: end;
 }
 
 .u-input-number__input::placeholder {
@@ -543,6 +659,12 @@ onBeforeUnmount(stopRepeat);
 .u-input-number__clear:hover {
   background: var(--uilo-color-bg-subtle);
   color: var(--uilo-color-text-primary);
+}
+
+.u-input-number__control:focus-visible,
+.u-input-number__clear:focus-visible {
+  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-focus-ring);
+  outline-offset: calc(var(--uilo-focus-ring-offset) * -1);
 }
 
 .u-input-number__suffix {

@@ -4,7 +4,7 @@ English | [简体中文](https://github.com/UiloOrg/kit-input-number/blob/main/R
 
 > Auto-generated. Edit TSDoc in the component `<script>` block, copy in `src/i18n/*.json`, or `uilo` in `package.json`, then run `pnpm docs:gen`.
 
-Numeric input with configurable step, precision, bounds and optional controls on one or both sides.
+Numeric input with configurable step, precision, bounds, alignment, validation, native form attributes and optional controls on one or both sides.
 
 - Category：Form
 - Since：0.1.0
@@ -75,7 +75,64 @@ const bounded = ref(5);
 </style>
 ```
 
-### Step and precision
+### Bound states
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue';
+
+import { UInputNumber } from '@uilo/kit-input-number';
+
+const price = ref(1.5);
+</script>
+
+<template>
+  <div class="example-row">
+    <section class="demo-item">
+      <h3 class="demo-item__title">Overflow limit</h3>
+      <UInputNumber v-model="price" :step="0.5" :precision="1" :min="0" :max="99" />
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">Basic value</h3>
+      <UInputNumber :model-value="3" disabled />
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">Step value</h3>
+      <UInputNumber :model-value="3" readonly />
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">Precision value</h3>
+      <UInputNumber :model-value="3" controls />
+    </section>
+  </div>
+</template>
+
+<style scoped>
+.example-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--uilo-space-4);
+}
+
+.demo-item {
+  display: grid;
+  justify-items: start;
+  flex: 1 1 100%;
+  gap: var(--uilo-space-2);
+  min-width: 0;
+}
+
+.demo-item__title {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-medium);
+}
+</style>
+```
+
+### Step, precision and appearance
 
 ```vue
 <script setup lang="ts">
@@ -242,7 +299,7 @@ const unit = ref(3);
 </style>
 ```
 
-### Precision, disabled and readonly
+### Alignment, prefix and accessibility
 
 ```vue
 <script setup lang="ts">
@@ -250,44 +307,66 @@ import { ref } from 'vue';
 
 import { UInputNumber } from '@uilo/kit-input-number';
 
-const price = ref(1.5);
+const amount = ref(128.5);
+const invalid = ref(0);
+const start = ref(3);
+const center = ref(3);
+const end = ref(3);
 </script>
 
 <template>
-  <div class="example-row">
+  <div class="demo">
     <section class="demo-item">
-      <h3 class="demo-item__title">Overflow limit</h3>
-      <UInputNumber v-model="price" :step="0.5" :precision="1" :min="0" :max="99" />
+      <h3 class="demo-item__title">Prefix and end alignment</h3>
+      <UInputNumber
+        v-model="amount"
+        :step="0.5"
+        :precision="2"
+        :max="9999"
+        align="end"
+        aria-label="Amount"
+        increase-label="Increase amount"
+        decrease-label="Decrease amount"
+      >
+        <template #prefix>¥</template>
+      </UInputNumber>
     </section>
     <section class="demo-item">
-      <h3 class="demo-item__title">Basic value</h3>
-      <UInputNumber :model-value="3" disabled />
+      <h3 class="demo-item__title">Validation and description</h3>
+      <label id="number-label" class="demo-label" for="number-field">Quantity</label>
+      <UInputNumber
+        id="number-field"
+        v-model="invalid"
+        name="quantity"
+        required
+        invalid
+        aria-labelledby="number-label"
+        aria-describedby="number-hint"
+      />
+      <p id="number-hint" class="demo-hint">Quantity must be between 0 and 100.</p>
     </section>
     <section class="demo-item">
-      <h3 class="demo-item__title">Step value</h3>
-      <UInputNumber :model-value="3" readonly />
-    </section>
-    <section class="demo-item">
-      <h3 class="demo-item__title">Precision value</h3>
-      <UInputNumber :model-value="3" controls />
+      <h3 class="demo-item__title">Alignment</h3>
+      <div class="demo-row">
+        <UInputNumber v-model="start" align="start" inputmode="numeric" aria-label="Start" />
+        <UInputNumber v-model="center" align="center" aria-label="Center" />
+        <UInputNumber v-model="end" align="end" aria-label="End" />
+      </div>
     </section>
   </div>
 </template>
 
 <style scoped>
-.example-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+.demo {
+  display: grid;
   gap: var(--uilo-space-4);
+  max-width: 420px;
 }
 
 .demo-item {
   display: grid;
   justify-items: start;
-  flex: 1 1 100%;
   gap: var(--uilo-space-2);
-  min-width: 0;
 }
 
 .demo-item__title {
@@ -296,6 +375,25 @@ const price = ref(1.5);
   font-size: var(--uilo-font-size-13);
   font-weight: var(--uilo-font-weight-medium);
 }
+
+.demo-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--uilo-space-2);
+}
+
+.demo-label {
+  color: var(--uilo-color-text-primary);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-medium);
+}
+
+.demo-hint {
+  margin: 0;
+  color: var(--uilo-color-text-muted);
+  font-size: var(--uilo-font-size-12);
+}
 </style>
 ```
 
@@ -303,44 +401,61 @@ const price = ref(1.5);
 
 ### Props
 
-| Prop                | Type                          | Default                           | Description                                                                 |
-| ------------------- | ----------------------------- | --------------------------------- | --------------------------------------------------------------------------- |
-| `modelValue?`       | `number \| null`              | `0`                               | Current value.                                                              |
-| `min?`              | `number`                      | `0`                               | Minimum value.                                                              |
-| `max?`              | `number`                      | `100`                             | Maximum value.                                                              |
-| `step?`             | `number`                      | `1`                               | Increment step.                                                             |
-| `stepStrictly?`     | `boolean`                     | `false`                           | Only allow multiples of step.                                               |
-| `precision?`        | `number`                      | `—`                               | Decimal precision.                                                          |
-| `disabled?`         | `boolean`                     | `false`                           | Disabled state.                                                             |
-| `readonly?`         | `boolean`                     | `false`                           | Readonly state.                                                             |
-| `clearable?`        | `boolean`                     | `false`                           | Show a clear button when a value is present; clearing applies valueOnClear. |
-| `clearLabel?`       | `string`                      | `Built-in "Clear" (locale-aware)` | Accessible name for the clear button; defaults to the current locale label. |
-| `size?`             | `InputNumberSize`             | `'md'`                            | Size token; falls back to the global config, then md.                       |
-| `controls?`         | `boolean`                     | `true`                            | Show increment and decrement controls.                                      |
-| `controlsPosition?` | `InputNumberControlsPosition` | `'both'`                          | Control placement: both sides or stacked on the right.                      |
-| `placeholder?`      | `string`                      | `—`                               | Placeholder text when empty.                                                |
-| `valueOnClear?`     | `InputNumberValueOnClear`     | `null`                            | Value to restore when cleared; null keeps it empty.                         |
-| `id?`               | `string`                      | `—`                               | —                                                                           |
-| `name?`             | `string`                      | `—`                               | —                                                                           |
-| `ariaLabel?`        | `string`                      | `—`                               | Accessible name of the input.                                               |
-| `increaseLabel?`    | `string`                      | `'Increase'`                      | Accessible name of the increase control.                                    |
-| `decreaseLabel?`    | `string`                      | `'Decrease'`                      | Accessible name of the decrease control.                                    |
+| Prop                | Type                                                                                  | Default                           | Description                                                                 |
+| ------------------- | ------------------------------------------------------------------------------------- | --------------------------------- | --------------------------------------------------------------------------- |
+| `modelValue?`       | `number \| null`                                                                      | `0`                               | Current value; null means empty.                                            |
+| `min?`              | `number`                                                                              | `0`                               | Minimum value.                                                              |
+| `max?`              | `number`                                                                              | `100`                             | Maximum value.                                                              |
+| `step?`             | `number`                                                                              | `1`                               | Increment step.                                                             |
+| `stepStrictly?`     | `boolean`                                                                             | `false`                           | Only allow multiples of step.                                               |
+| `precision?`        | `number`                                                                              | `—`                               | Decimal precision; derived from step when omitted.                          |
+| `disabled?`         | `boolean`                                                                             | `false`                           | Disabled state.                                                             |
+| `readonly?`         | `boolean`                                                                             | `false`                           | Readonly state.                                                             |
+| `clearable?`        | `boolean`                                                                             | `false`                           | Show a clear button when a value is present; clearing applies valueOnClear. |
+| `clearLabel?`       | `string`                                                                              | `Built-in "Clear" (locale-aware)` | Accessible name for the clear button.                                       |
+| `size?`             | `InputNumberSize`                                                                     | `'md'`                            | Size token; falls back to the global config, then md.                       |
+| `controls?`         | `boolean`                                                                             | `true`                            | Show increment and decrement controls.                                      |
+| `controlsPosition?` | `InputNumberControlsPosition`                                                         | `'both'`                          | Control placement: both sides or stacked on the right.                      |
+| `placeholder?`      | `string`                                                                              | `—`                               | Placeholder text when empty.                                                |
+| `align?`            | `'start' \| 'center' \| 'end'`                                                        | `'center'`                        | Text alignment.                                                             |
+| `inputmode?`        | `'none' \| 'text' \| 'tel' \| 'url' \| 'email' \| 'numeric' \| 'decimal' \| 'search'` | `'decimal'`                       | Native inputmode.                                                           |
+| `required?`         | `boolean`                                                                             | `false`                           | Whether required.                                                           |
+| `ariaLabelledby?`   | `string`                                                                              | `—`                               | Id of the visible label.                                                    |
+| `ariaDescribedby?`  | `string`                                                                              | `—`                               | Id of the hint or error text.                                               |
+| `invalid?`          | `boolean`                                                                             | `false`                           | Invalid state, sets aria-invalid.                                           |
+| `valueOnClear?`     | `InputNumberValueOnClear`                                                             | `null`                            | Value to restore when cleared; null keeps it empty.                         |
+| `id?`               | `string`                                                                              | `—`                               | Native id used for label association.                                       |
+| `name?`             | `string`                                                                              | `—`                               | Native name used for form submission.                                       |
+| `ariaLabel?`        | `string`                                                                              | `—`                               | Accessible name of the input.                                               |
+| `increaseLabel?`    | `string`                                                                              | `'Increase'`                      | Accessible name of the increase control.                                    |
+| `decreaseLabel?`    | `string`                                                                              | `'Decrease'`                      | Accessible name of the decrease control.                                    |
 
 ### Events
 
-| Event               | Payload                       | Description |
-| ------------------- | ----------------------------- | ----------- |
-| `update:modelValue` | `[value: number \| null]`     | —           |
-| `change`            | `[value: number \| null]`     | —           |
-| `overlimit`         | `[direction: 'min' \| 'max']` | —           |
-| `focus`             | `[event: FocusEvent]`         | —           |
-| `blur`              | `[event: FocusEvent]`         | —           |
+| Event               | Payload                       | Description                                       |
+| ------------------- | ----------------------------- | ------------------------------------------------- |
+| `update:modelValue` | `[value: number \| null]`     | Emitted when the value changes; null means empty. |
+| `change`            | `[value: number \| null]`     | Emitted with the new value.                       |
+| `overlimit`         | `[direction: 'min' \| 'max']` | Emitted when a bound is reached.                  |
+| `focus`             | `[event: FocusEvent]`         | Emitted on focus.                                 |
+| `blur`              | `[event: FocusEvent]`         | Emitted on blur.                                  |
+
+### Exposed API
+
+| Method   | Type                       | Description |
+| -------- | -------------------------- | ----------- |
+| `root`   | `HTMLElement \| null`      | —           |
+| `input`  | `HTMLInputElement \| null` | —           |
+| `focus`  | `() => void`               | —           |
+| `blur`   | `() => void`               | —           |
+| `select` | `() => void`               | —           |
 
 ### Slots
 
-| Slot     | Payload | Description                                                           |
-| -------- | ------- | --------------------------------------------------------------------- |
-| `suffix` | —       | Content between the field and the controls, e.g. a unit or an action. |
+| Slot     | Payload | Description                                 |
+| -------- | ------- | ------------------------------------------- |
+| `prefix` | —       | Leading content inside the field.           |
+| `suffix` | —       | Content between the field and the controls. |
 
 ### Type definitions
 

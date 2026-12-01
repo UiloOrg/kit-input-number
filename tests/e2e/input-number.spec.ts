@@ -6,7 +6,7 @@ test('input-number：示例分块与清空按钮', async ({ page }, testInfo) =>
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto('/');
   await expect(page.locator('#app > *')).not.toHaveCount(0);
-  await expect(page.locator('.demo-item')).toHaveCount(11);
+  await expect(page.locator('#app .demo-item')).toHaveCount(11);
   await captureStep(page, testInfo, '01-entry');
 
   const clearable = page
@@ -28,6 +28,24 @@ test('input-number：示例分块与清空按钮', async ({ page }, testInfo) =>
   await expect(right.locator('.u-input-number__controls')).toBeVisible();
   await expect(right.locator('.u-input-number__control--step')).toHaveCount(2);
   await captureStep(page, testInfo, '03-right-controls');
+
+  const accessibilityDemo = page.locator('#accessibility');
+  const amount = accessibilityDemo.locator('input[aria-label="金额"]');
+  await expect(amount).toHaveValue('128.50');
+  await expect(accessibilityDemo.locator('.u-input-number__prefix')).toHaveText('¥');
+  await expect(
+    accessibilityDemo.locator('.u-input-number:has(input[aria-label="金额"])'),
+  ).toHaveClass(/u-input-number--align-end/);
+
+  const quantity = accessibilityDemo.locator('#number-field');
+  await expect(quantity).toHaveAttribute('required', '');
+  await expect(quantity).toHaveAttribute('aria-invalid', 'true');
+  await expect(quantity).toHaveAttribute('aria-labelledby', 'number-label');
+  await expect(quantity).toHaveAttribute('aria-describedby', 'number-hint');
+  await expect(page.getByRole('button', { name: '增加金额' })).toBeVisible();
+  await expect(accessibilityDemo.locator('.u-input-number--align-start')).toHaveCount(1);
+  await expect(accessibilityDemo.locator('.u-input-number--align-end')).toHaveCount(2);
+  await captureStep(page, testInfo, '04-accessibility');
 
   expect(errors).toEqual([]);
 });

@@ -1,6 +1,7 @@
 import { UiloConfigProvider } from '@uilo/kit-config';
 import { h } from 'vue';
 import { mount } from '@vue/test-utils';
+import { nextTick } from 'vue';
 import { describe, expect, it } from 'vitest';
 
 import { UInputNumber } from '../src';
@@ -179,5 +180,73 @@ describe('UInputNumber', () => {
       slots: { default: () => h(UInputNumber, { modelValue: 1 }) },
     });
     expect(wrapper.find('.u-input-number').classes()).toContain('u-input-number--lg');
+  });
+});
+
+describe('UInputNumber accessibility and layout', () => {
+  it('透传原生属性到 input，class/style 留在根元素', () => {
+    const wrapper = mount(UInputNumber, {
+      props: {
+        modelValue: 2,
+        required: true,
+        align: 'end',
+        invalid: true,
+        ariaLabelledby: 'amount-label',
+        ariaDescribedby: 'amount-help',
+        ariaLabel: '金额',
+      },
+      attrs: { 'data-test': 'amount', class: 'custom-number' },
+    });
+    const field = input(wrapper);
+    expect(wrapper.classes()).toContain('custom-number');
+    expect(wrapper.classes()).toContain('is-invalid');
+    expect(wrapper.classes()).toContain('u-input-number--align-end');
+    expect(field.attributes('required')).toBeDefined();
+    expect(field.attributes('aria-labelledby')).toBe('amount-label');
+    expect(field.attributes('aria-describedby')).toBe('amount-help');
+    expect(field.attributes('aria-invalid')).toBe('true');
+    expect(field.attributes('aria-required')).toBe('true');
+    expect(field.attributes('data-test')).toBe('amount');
+  });
+
+  it('渲染前缀与后缀插槽', () => {
+    const wrapper = mount(UInputNumber, {
+      props: { modelValue: 2 },
+      slots: { prefix: '¥', suffix: '件' },
+    });
+    expect(wrapper.find('.u-input-number__prefix').text()).toBe('¥');
+    expect(wrapper.find('.u-input-number__suffix').text()).toBe('件');
+  });
+
+  it('清空后聚焦输入框', async () => {
+    const wrapper = mount(UInputNumber, {
+      props: { modelValue: 4, clearable: true },
+      attachTo: document.body,
+    });
+    await wrapper.find('.u-input-number__clear').trigger('click');
+    await nextTick();
+    expect(document.activeElement).toBe(input(wrapper).element);
+    wrapper.unmount();
+  });
+
+  it('暴露 focus、blur 与 select', async () => {
+    const wrapper = mount(UInputNumber, {
+      props: { modelValue: 123 },
+      attachTo: document.body,
+    });
+    const vm = wrapper.vm as unknown as {
+      focus: () => void;
+      blur: () => void;
+      select: () => void;
+    };
+    const field = input(wrapper).element as HTMLInputElement;
+    vm.focus();
+    expect(document.activeElement).toBe(field);
+    vm.select();
+    expect(field.selectionStart).toBe(0);
+    expect(field.selectionEnd).toBe(3);
+    vm.blur();
+    expect(document.activeElement).not.toBe(field);
+    wrapper.unmount();
   });
 });
