@@ -416,19 +416,19 @@ const end = ref(3);
 | `size?`             | `InputNumberSize`                                                                     | `'md'`                            | Size token; falls back to the global config, then md.                       |
 | `controls?`         | `boolean`                                                                             | `true`                            | Show increment and decrement controls.                                      |
 | `controlsPosition?` | `InputNumberControlsPosition`                                                         | `'both'`                          | Control placement: both sides or stacked on the right.                      |
-| `placeholder?`      | `string`                                                                              | `—`                               | Placeholder text when empty.                                                |
+| `placeholder?`      | `string`                                                                              | `''`                              | Placeholder text when empty.                                                |
 | `align?`            | `'start' \| 'center' \| 'end'`                                                        | `'center'`                        | Text alignment.                                                             |
 | `inputmode?`        | `'none' \| 'text' \| 'tel' \| 'url' \| 'email' \| 'numeric' \| 'decimal' \| 'search'` | `'decimal'`                       | Native inputmode.                                                           |
 | `required?`         | `boolean`                                                                             | `false`                           | Whether required.                                                           |
-| `ariaLabelledby?`   | `string`                                                                              | `—`                               | Id of the visible label.                                                    |
-| `ariaDescribedby?`  | `string`                                                                              | `—`                               | Id of the hint or error text.                                               |
+| `ariaLabelledby?`   | `string`                                                                              | `''`                              | Id of the visible label.                                                    |
+| `ariaDescribedby?`  | `string`                                                                              | `''`                              | Id of the hint or error text.                                               |
 | `invalid?`          | `boolean`                                                                             | `false`                           | Invalid state, sets aria-invalid.                                           |
 | `valueOnClear?`     | `InputNumberValueOnClear`                                                             | `null`                            | Value to restore when cleared; null keeps it empty.                         |
 | `id?`               | `string`                                                                              | `—`                               | Native id used for label association.                                       |
 | `name?`             | `string`                                                                              | `—`                               | Native name used for form submission.                                       |
 | `ariaLabel?`        | `string`                                                                              | `—`                               | Accessible name of the input.                                               |
-| `increaseLabel?`    | `string`                                                                              | `'Increase'`                      | Accessible name of the increase control.                                    |
-| `decreaseLabel?`    | `string`                                                                              | `'Decrease'`                      | Accessible name of the decrease control.                                    |
+| `increaseLabel?`    | `string`                                                                              | `''`                              | Accessible name of the increase control.                                    |
+| `decreaseLabel?`    | `string`                                                                              | `''`                              | Accessible name of the decrease control.                                    |
 
 ### Events
 

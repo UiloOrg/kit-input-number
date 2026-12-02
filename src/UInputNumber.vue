@@ -207,13 +207,13 @@ export interface Expose {
 </script>
 
 <script setup lang="ts">
-import { useComponentSize, useUiloLocale } from '@uilo/kit-config';
+import { useComponentSize, useUiloLocale, useComponentProps } from '@uilo/kit-config';
 import { UIcon } from '@uilo/kit-icon';
 import { computed, nextTick, onBeforeUnmount, ref, useAttrs, watch } from 'vue';
 
 import type { HTMLAttributes } from 'vue';
 
-const props = withDefaults(defineProps<Props>(), {
+const rawProps = withDefaults(defineProps<Props>(), {
   modelValue: 0,
   min: 0,
   max: 100,
@@ -232,10 +232,11 @@ const props = withDefaults(defineProps<Props>(), {
   ariaDescribedby: '',
   invalid: false,
   valueOnClear: null,
-  increaseLabel: '增加',
-  decreaseLabel: '减少',
+  increaseLabel: '',
+  decreaseLabel: '',
 });
 const emit = defineEmits<Emits>();
+const props = useComponentProps('UInputNumber', rawProps);
 defineOptions({ inheritAttrs: false });
 defineSlots<Slots>();
 
@@ -253,7 +254,7 @@ const controlAttrs = computed(() => {
   delete rest.style;
   return rest;
 });
-const size = useComponentSize(props, ['sm', 'md', 'lg']);
+const resolvedSize = useComponentSize(props, ['sm', 'md', 'lg'], 'UInputNumber');
 
 const internal = ref<number | null>(0);
 const draft = ref('');
@@ -297,7 +298,7 @@ const hasValue = computed(() =>
   editing.value ? draft.value.trim() !== '' : internal.value !== null,
 );
 
-const valueOnClear = (): number | null => {
+const resolvedValueOnClear = (): number | null => {
   if (props.valueOnClear === 'min') return props.min;
   if (props.valueOnClear === 'max') return props.max;
   return props.valueOnClear;
@@ -339,7 +340,7 @@ const decrease = (): void => {
 const clear = (): void => {
   draft.value = '';
   editing.value = false;
-  commit(valueOnClear());
+  commit(resolvedValueOnClear());
   void nextTick(() => inputRef.value?.focus());
 };
 
@@ -358,7 +359,7 @@ const commitDraft = (): void => {
   const text = draft.value.trim();
   editing.value = false;
   if (text === '') {
-    commit(valueOnClear());
+    commit(resolvedValueOnClear());
     return;
   }
   const parsed = Number(text.replace(',', '.'));
@@ -410,7 +411,7 @@ onBeforeUnmount(stopRepeat);
     ref="root"
     class="u-input-number"
     :class="[
-      `u-input-number--${size}`,
+      `u-input-number--${resolvedSize}`,
       `u-input-number--controls-${controlsPosition}`,
       `u-input-number--align-${align}`,
       { 'is-disabled': disabled, 'is-readonly': readonly, 'is-invalid': invalid },
@@ -421,7 +422,7 @@ onBeforeUnmount(stopRepeat);
       class="u-input-number__control"
       type="button"
       :disabled="locked"
-      :aria-label="decreaseLabel"
+      :aria-label="decreaseLabel || locale.common.decrease"
       @click="decrease"
       @pointerdown="startRepeat('decrease')"
       @pointerup="stopRepeat"
@@ -477,7 +478,7 @@ onBeforeUnmount(stopRepeat);
       class="u-input-number__control"
       type="button"
       :disabled="locked"
-      :aria-label="increaseLabel"
+      :aria-label="increaseLabel || locale.common.increase"
       @click="increase"
       @pointerdown="startRepeat('increase')"
       @pointerup="stopRepeat"
@@ -491,7 +492,7 @@ onBeforeUnmount(stopRepeat);
         class="u-input-number__control u-input-number__control--step"
         type="button"
         :disabled="locked"
-        :aria-label="increaseLabel"
+        :aria-label="increaseLabel || locale.common.increase"
         @click="increase"
         @pointerdown="startRepeat('increase')"
         @pointerup="stopRepeat"
@@ -504,7 +505,7 @@ onBeforeUnmount(stopRepeat);
         class="u-input-number__control u-input-number__control--step"
         type="button"
         :disabled="locked"
-        :aria-label="decreaseLabel"
+        :aria-label="decreaseLabel || locale.common.decrease"
         @click="decrease"
         @pointerdown="startRepeat('decrease')"
         @pointerup="stopRepeat"

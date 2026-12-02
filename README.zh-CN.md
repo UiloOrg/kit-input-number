@@ -410,19 +410,19 @@ const end = ref(3);
 | `size?`             | `InputNumberSize`                                                                     | `'md'`                    | 尺寸档位；未传入时跟随全局配置，未配置回退 md。 |
 | `controls?`         | `boolean`                                                                             | `true`                    | 是否显示增减按钮。                              |
 | `controlsPosition?` | `InputNumberControlsPosition`                                                         | `'both'`                  | 增减按钮位置。                                  |
-| `placeholder?`      | `string`                                                                              | `—`                       | 空值时的占位文本。                              |
+| `placeholder?`      | `string`                                                                              | `''`                      | 空值时的占位文本。                              |
 | `align?`            | `'start' \| 'center' \| 'end'`                                                        | `'center'`                | 文本对齐方式。                                  |
 | `inputmode?`        | `'none' \| 'text' \| 'tel' \| 'url' \| 'email' \| 'numeric' \| 'decimal' \| 'search'` | `'decimal'`               | 原生 inputmode。                                |
 | `required?`         | `boolean`                                                                             | `false`                   | 是否必填。                                      |
-| `ariaLabelledby?`   | `string`                                                                              | `—`                       | 关联可见标签的 id。                             |
-| `ariaDescribedby?`  | `string`                                                                              | `—`                       | 关联提示或错误文本的 id。                       |
+| `ariaLabelledby?`   | `string`                                                                              | `''`                      | 关联可见标签的 id。                             |
+| `ariaDescribedby?`  | `string`                                                                              | `''`                      | 关联提示或错误文本的 id。                       |
 | `invalid?`          | `boolean`                                                                             | `false`                   | 错误态，写入 aria-invalid。                     |
 | `valueOnClear?`     | `InputNumberValueOnClear`                                                             | `null`                    | 清空输入时回填的值；null 表示保持为空。         |
 | `id?`               | `string`                                                                              | `—`                       | 原生 id，用于 label 关联。                      |
 | `name?`             | `string`                                                                              | `—`                       | 原生 name，用于表单提交。                       |
 | `ariaLabel?`        | `string`                                                                              | `—`                       | 输入框的无障碍名称。                            |
-| `increaseLabel?`    | `string`                                                                              | `'增加'`                  | 增加按钮的可访问名称。                          |
-| `decreaseLabel?`    | `string`                                                                              | `'减少'`                  | 减少按钮的可访问名称。                          |
+| `increaseLabel?`    | `string`                                                                              | `''`                      | 增加按钮的可访问名称。                          |
+| `decreaseLabel?`    | `string`                                                                              | `''`                      | 减少按钮的可访问名称。                          |
 
 ### 事件
 

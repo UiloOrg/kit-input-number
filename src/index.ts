@@ -1,3 +1,5 @@
+import './components-default';
+
 export { default as UInputNumber } from './UInputNumber.vue';
 export type {
   Emits as InputNumberEmits,
