@@ -531,14 +531,17 @@ onBeforeUnmount(stopRepeat);
 
 .u-input-number--sm {
   height: var(--uilo-control-height-sm);
+  min-height: var(--uilo-control-height-touch-min);
 }
 
 .u-input-number--md {
   height: var(--uilo-control-height-md);
+  min-height: var(--uilo-control-height-touch-min);
 }
 
 .u-input-number--lg {
   height: var(--uilo-control-height-lg);
+  min-height: var(--uilo-control-height-touch-min);
 }
 
 .u-input-number:hover:not(.is-disabled) {
@@ -617,16 +620,16 @@ onBeforeUnmount(stopRepeat);
   background: transparent;
   color: inherit;
   font-family: var(--uilo-font-sans);
-  font-size: var(--uilo-font-size-13);
+  font-size: var(--uilo-font-size-input-md);
   text-align: center;
 }
 
 .u-input-number--sm .u-input-number__input {
-  font-size: var(--uilo-font-size-12);
+  font-size: var(--uilo-font-size-input-sm);
 }
 
 .u-input-number--lg .u-input-number__input {
-  font-size: var(--uilo-font-size-14);
+  font-size: var(--uilo-font-size-input-lg);
 }
 
 .u-input-number--align-start .u-input-number__input {
