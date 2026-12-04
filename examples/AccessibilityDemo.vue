@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ULabel } from '@uilo/kit-label';
 import { ref } from 'vue';
 
 import { UInputNumber } from '@uilo/kit-input-number';
@@ -29,7 +30,7 @@ const end = ref(3);
     </section>
     <section class="demo-item">
       <h3 class="demo-item__title">校验与描述</h3>
-      <label id="number-label" class="demo-label" for="number-field">数量</label>
+      <ULabel id="number-label" html-for="number-field" text="数量" />
       <UInputNumber
         id="number-field"
         v-model="invalid"
@@ -77,12 +78,6 @@ const end = ref(3);
   flex-wrap: wrap;
   align-items: center;
   gap: var(--uilo-space-2);
-}
-
-.demo-label {
-  color: var(--uilo-color-text-primary);
-  font-size: var(--uilo-font-size-13);
-  font-weight: var(--uilo-font-weight-medium);
 }
 
 .demo-hint {
