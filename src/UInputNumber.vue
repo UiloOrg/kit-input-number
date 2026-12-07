@@ -215,6 +215,12 @@ import type { HTMLAttributes } from 'vue';
 
 const rawProps = withDefaults(defineProps<Props>(), {
   modelValue: 0,
+  precision: undefined,
+  clearLabel: '',
+  size: 'md',
+  id: '',
+  name: '',
+  ariaLabel: '',
   min: 0,
   max: 100,
   step: 1,
@@ -586,9 +592,11 @@ onBeforeUnmount(stopRepeat);
   width: var(--uilo-space-10);
 }
 
-.u-input-number__control:hover:not(:disabled) {
-  background: var(--uilo-color-bg-subtle);
-  color: var(--uilo-color-text-primary);
+@media (hover: hover) and (pointer: fine) {
+  .u-input-number__control:hover:not(:disabled) {
+    background: var(--uilo-color-bg-subtle);
+    color: var(--uilo-color-text-primary);
+  }
 }
 
 .u-input-number__control:active:not(:disabled) {
@@ -668,7 +676,7 @@ onBeforeUnmount(stopRepeat);
 .u-input-number__control:focus-visible,
 .u-input-number__clear:focus-visible {
   outline: var(--uilo-focus-ring-width) solid var(--uilo-color-focus-ring);
-  outline-offset: calc(var(--uilo-focus-ring-offset) * -1);
+  outline-offset: calc(-1 * var(--uilo-focus-ring-offset));
 }
 
 .u-input-number__suffix {
@@ -697,5 +705,29 @@ onBeforeUnmount(stopRepeat);
 
 .u-input-number__control--step + .u-input-number__control--step {
   border-top: var(--uilo-border-width-hairline) solid var(--uilo-color-border-default);
+}
+
+@media (pointer: coarse) {
+  .u-input-number__control {
+    width: max(var(--uilo-space-8), var(--uilo-control-height-touch-min));
+  }
+
+  .u-input-number__controls {
+    flex-direction: row;
+  }
+
+  .u-input-number__control--step {
+    width: max(var(--uilo-space-6), var(--uilo-control-height-touch-min));
+  }
+
+  .u-input-number__control--step + .u-input-number__control--step {
+    border-top: 0;
+    border-left: var(--uilo-border-width-hairline) solid var(--uilo-color-border-default);
+  }
+
+  .u-input-number__clear {
+    width: max(var(--uilo-size-20), var(--uilo-control-height-touch-min));
+    height: max(var(--uilo-size-20), var(--uilo-control-height-touch-min));
+  }
 }
 </style>
