@@ -523,7 +523,7 @@ onBeforeUnmount(stopRepeat);
   display: inline-flex;
   align-items: stretch;
   overflow: hidden;
-  border: 1px solid var(--uilo-color-border-input);
+  border: var(--uilo-border-width-hairline) solid var(--uilo-color-border-input);
   border-radius: var(--uilo-radius-md);
   background: var(--uilo-color-bg-surface);
   color: var(--uilo-color-text-primary);
@@ -551,7 +551,7 @@ onBeforeUnmount(stopRepeat);
 .u-input-number:focus-within {
   border-color: var(--uilo-color-action-primary);
   outline: var(--uilo-focus-ring-width) solid var(--uilo-color-focus-ring);
-  outline-offset: 1px;
+  outline-offset: var(--uilo-pixel-offset);
 }
 
 .u-input-number.is-invalid {
@@ -649,8 +649,8 @@ onBeforeUnmount(stopRepeat);
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  width: 20px;
-  height: 20px;
+  width: var(--uilo-size-20);
+  height: var(--uilo-size-20);
   margin-left: var(--uilo-space-1);
   padding: 0;
   border: 0;
@@ -685,7 +685,7 @@ onBeforeUnmount(stopRepeat);
   flex-shrink: 0;
   flex-direction: column;
   align-self: stretch;
-  border-left: 1px solid var(--uilo-color-border-default);
+  border-left: var(--uilo-border-width-hairline) solid var(--uilo-color-border-default);
 }
 
 .u-input-number__control--step {
@@ -696,6 +696,6 @@ onBeforeUnmount(stopRepeat);
 }
 
 .u-input-number__control--step + .u-input-number__control--step {
-  border-top: 1px solid var(--uilo-color-border-default);
+  border-top: var(--uilo-border-width-hairline) solid var(--uilo-color-border-default);
 }
 </style>

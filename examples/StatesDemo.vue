@@ -43,6 +43,12 @@ const price = ref(1.5);
   min-width: 0;
 }
 
+.demo-item :deep(.u-input-number) {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
 .demo-item__title {
   margin: 0;
   color: var(--uilo-color-text-secondary);

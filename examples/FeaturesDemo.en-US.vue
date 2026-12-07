@@ -131,13 +131,25 @@ const unit = ref(3);
 .demo-list {
   display: grid;
   gap: var(--uilo-space-4);
-  max-width: 320px;
+  max-width: min(100%, var(--uilo-size-320));
+}
+
+@media (width < 360px) {
+  .demo-list {
+    width: 100%;
+  }
 }
 
 .demo-item {
   display: grid;
+  width: 100%;
+  min-width: 0;
   justify-items: start;
   gap: var(--uilo-space-2);
+}
+
+.demo-item :deep(.u-input-number) {
+  width: 100%;
 }
 
 .demo-item__title {
@@ -155,8 +167,15 @@ const unit = ref(3);
 
 .demo-row {
   display: flex;
+  width: 100%;
+  min-width: 0;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--uilo-space-2);
+}
+
+.demo-row :deep(.u-input-number) {
+  min-width: 0;
+  max-width: 100%;
 }
 </style>
