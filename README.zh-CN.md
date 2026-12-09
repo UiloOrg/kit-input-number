@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/uilo-kit-lockup-dark.svg" />
+    <img src="./assets/uilo-kit-lockup.svg" alt="Uilo Kit" width="168" />
+  </picture>
+</p>
+
 # UInputNumber 数字输入框
 
 [English](https://github.com/UiloOrg/kit-input-number/blob/main/README.md) | 简体中文
@@ -274,7 +281,7 @@ const unit = ref(3);
 .demo-list {
   display: grid;
   gap: var(--uilo-space-4);
-  max-width: min(100%, 320px);
+  max-width: min(100%, var(--uilo-size-320));
 }
 
 @media (width < 360px) {
@@ -386,7 +393,7 @@ const end = ref(3);
 .demo {
   display: grid;
   gap: var(--uilo-space-4);
-  max-width: 420px;
+  max-width: var(--uilo-size-420);
 }
 
 .demo :deep(.u-input-number) {
@@ -435,34 +442,34 @@ const end = ref(3);
 
 ### 属性
 
-| 属性                | 类型                                                                                  | 默认值                    | 说明                                            |
-| ------------------- | ------------------------------------------------------------------------------------- | ------------------------- | ----------------------------------------------- |
-| `modelValue?`       | `number \| null`                                                                      | `0`                       | 当前值；null 表示空值。                         |
-| `min?`              | `number`                                                                              | `0`                       | 最小值。                                        |
-| `max?`              | `number`                                                                              | `100`                     | 最大值。                                        |
-| `step?`             | `number`                                                                              | `1`                       | 每次增减的步长。                                |
-| `stepStrictly?`     | `boolean`                                                                             | `false`                   | 只允许 step 的整数倍。                          |
-| `precision?`        | `number`                                                                              | `—`                       | 小数位数；未指定时按 step 推导。                |
-| `disabled?`         | `boolean`                                                                             | `false`                   | 是否禁用。                                      |
-| `readonly?`         | `boolean`                                                                             | `false`                   | 是否只读。                                      |
-| `clearable?`        | `boolean`                                                                             | `false`                   | 有值时显示清空按钮，清空按 valueOnClear 回填。  |
-| `clearLabel?`       | `string`                                                                              | `内置“清除”（随 locale）` | 清空按钮的无障碍名称。                          |
-| `size?`             | `InputNumberSize`                                                                     | `'md'`                    | 尺寸档位；未传入时跟随全局配置，未配置回退 md。 |
-| `controls?`         | `boolean`                                                                             | `true`                    | 是否显示增减按钮。                              |
-| `controlsPosition?` | `InputNumberControlsPosition`                                                         | `'both'`                  | 增减按钮位置。                                  |
-| `placeholder?`      | `string`                                                                              | `''`                      | 空值时的占位文本。                              |
-| `align?`            | `'start' \| 'center' \| 'end'`                                                        | `'center'`                | 文本对齐方式。                                  |
-| `inputmode?`        | `'none' \| 'text' \| 'tel' \| 'url' \| 'email' \| 'numeric' \| 'decimal' \| 'search'` | `'decimal'`               | 原生 inputmode。                                |
-| `required?`         | `boolean`                                                                             | `false`                   | 是否必填。                                      |
-| `ariaLabelledby?`   | `string`                                                                              | `''`                      | 关联可见标签的 id。                             |
-| `ariaDescribedby?`  | `string`                                                                              | `''`                      | 关联提示或错误文本的 id。                       |
-| `invalid?`          | `boolean`                                                                             | `false`                   | 错误态，写入 aria-invalid。                     |
-| `valueOnClear?`     | `InputNumberValueOnClear`                                                             | `null`                    | 清空输入时回填的值；null 表示保持为空。         |
-| `id?`               | `string`                                                                              | `—`                       | 原生 id，用于 label 关联。                      |
-| `name?`             | `string`                                                                              | `—`                       | 原生 name，用于表单提交。                       |
-| `ariaLabel?`        | `string`                                                                              | `—`                       | 输入框的无障碍名称。                            |
-| `increaseLabel?`    | `string`                                                                              | `''`                      | 增加按钮的可访问名称。                          |
-| `decreaseLabel?`    | `string`                                                                              | `''`                      | 减少按钮的可访问名称。                          |
+| 属性                | 类型                                                                                  | 默认值      | 说明                                            |
+| ------------------- | ------------------------------------------------------------------------------------- | ----------- | ----------------------------------------------- |
+| `modelValue?`       | `number \| null`                                                                      | `0`         | 当前值；null 表示空值。                         |
+| `min?`              | `number`                                                                              | `0`         | 最小值。                                        |
+| `max?`              | `number`                                                                              | `100`       | 最大值。                                        |
+| `step?`             | `number`                                                                              | `1`         | 每次增减的步长。                                |
+| `stepStrictly?`     | `boolean`                                                                             | `false`     | 只允许 step 的整数倍。                          |
+| `precision?`        | `number`                                                                              | `—`         | 小数位数；未指定时按 step 推导。                |
+| `disabled?`         | `boolean`                                                                             | `false`     | 是否禁用。                                      |
+| `readonly?`         | `boolean`                                                                             | `false`     | 是否只读。                                      |
+| `clearable?`        | `boolean`                                                                             | `false`     | 有值时显示清空按钮，清空按 valueOnClear 回填。  |
+| `clearLabel?`       | `string`                                                                              | `''`        | 清空按钮的无障碍名称。                          |
+| `size?`             | `InputNumberSize`                                                                     | `'md'`      | 尺寸档位；未传入时跟随全局配置，未配置回退 md。 |
+| `controls?`         | `boolean`                                                                             | `true`      | 是否显示增减按钮。                              |
+| `controlsPosition?` | `InputNumberControlsPosition`                                                         | `'both'`    | 增减按钮位置。                                  |
+| `placeholder?`      | `string`                                                                              | `''`        | 空值时的占位文本。                              |
+| `align?`            | `'start' \| 'center' \| 'end'`                                                        | `'center'`  | 文本对齐方式。                                  |
+| `inputmode?`        | `'none' \| 'text' \| 'tel' \| 'url' \| 'email' \| 'numeric' \| 'decimal' \| 'search'` | `'decimal'` | 原生 inputmode。                                |
+| `required?`         | `boolean`                                                                             | `false`     | 是否必填。                                      |
+| `ariaLabelledby?`   | `string`                                                                              | `''`        | 关联可见标签的 id。                             |
+| `ariaDescribedby?`  | `string`                                                                              | `''`        | 关联提示或错误文本的 id。                       |
+| `invalid?`          | `boolean`                                                                             | `false`     | 错误态，写入 aria-invalid。                     |
+| `valueOnClear?`     | `InputNumberValueOnClear`                                                             | `null`      | 清空输入时回填的值；null 表示保持为空。         |
+| `id?`               | `string`                                                                              | `''`        | 原生 id，用于 label 关联。                      |
+| `name?`             | `string`                                                                              | `''`        | 原生 name，用于表单提交。                       |
+| `ariaLabel?`        | `string`                                                                              | `''`        | 输入框的无障碍名称。                            |
+| `increaseLabel?`    | `string`                                                                              | `''`        | 增加按钮的可访问名称。                          |
+| `decreaseLabel?`    | `string`                                                                              | `''`        | 减少按钮的可访问名称。                          |
 
 ### 事件
 

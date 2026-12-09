@@ -555,9 +555,7 @@ onBeforeUnmount(stopRepeat);
 }
 
 .u-input-number:focus-within {
-  border-color: var(--uilo-color-action-primary);
-  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-focus-ring);
-  outline-offset: var(--uilo-pixel-offset);
+  border-color: var(--uilo-color-border-strong);
 }
 
 .u-input-number.is-invalid {
@@ -671,12 +669,6 @@ onBeforeUnmount(stopRepeat);
 .u-input-number__clear:hover {
   background: var(--uilo-color-bg-subtle);
   color: var(--uilo-color-text-primary);
-}
-
-.u-input-number__control:focus-visible,
-.u-input-number__clear:focus-visible {
-  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-focus-ring);
-  outline-offset: calc(-1 * var(--uilo-focus-ring-offset));
 }
 
 .u-input-number__suffix {

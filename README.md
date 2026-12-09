@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/uilo-kit-lockup-dark.svg" />
+    <img src="./assets/uilo-kit-lockup.svg" alt="Uilo Kit" width="168" />
+  </picture>
+</p>
+
 # UInputNumber Number input
 
 English | [简体中文](https://github.com/UiloOrg/kit-input-number/blob/main/README.zh-CN.md)
@@ -280,7 +287,7 @@ const unit = ref(3);
 .demo-list {
   display: grid;
   gap: var(--uilo-space-4);
-  max-width: min(100%, 320px);
+  max-width: min(100%, var(--uilo-size-320));
 }
 
 @media (width < 360px) {
@@ -392,7 +399,7 @@ const end = ref(3);
 .demo {
   display: grid;
   gap: var(--uilo-space-4);
-  max-width: 420px;
+  max-width: var(--uilo-size-420);
 }
 
 .demo :deep(.u-input-number) {
@@ -441,34 +448,34 @@ const end = ref(3);
 
 ### Props
 
-| Prop                | Type                                                                                  | Default                           | Description                                                                 |
-| ------------------- | ------------------------------------------------------------------------------------- | --------------------------------- | --------------------------------------------------------------------------- |
-| `modelValue?`       | `number \| null`                                                                      | `0`                               | Current value; null means empty.                                            |
-| `min?`              | `number`                                                                              | `0`                               | Minimum value.                                                              |
-| `max?`              | `number`                                                                              | `100`                             | Maximum value.                                                              |
-| `step?`             | `number`                                                                              | `1`                               | Increment step.                                                             |
-| `stepStrictly?`     | `boolean`                                                                             | `false`                           | Only allow multiples of step.                                               |
-| `precision?`        | `number`                                                                              | `—`                               | Decimal precision; derived from step when omitted.                          |
-| `disabled?`         | `boolean`                                                                             | `false`                           | Disabled state.                                                             |
-| `readonly?`         | `boolean`                                                                             | `false`                           | Readonly state.                                                             |
-| `clearable?`        | `boolean`                                                                             | `false`                           | Show a clear button when a value is present; clearing applies valueOnClear. |
-| `clearLabel?`       | `string`                                                                              | `Built-in "Clear" (locale-aware)` | Accessible name for the clear button.                                       |
-| `size?`             | `InputNumberSize`                                                                     | `'md'`                            | Size token; falls back to the global config, then md.                       |
-| `controls?`         | `boolean`                                                                             | `true`                            | Show increment and decrement controls.                                      |
-| `controlsPosition?` | `InputNumberControlsPosition`                                                         | `'both'`                          | Control placement: both sides or stacked on the right.                      |
-| `placeholder?`      | `string`                                                                              | `''`                              | Placeholder text when empty.                                                |
-| `align?`            | `'start' \| 'center' \| 'end'`                                                        | `'center'`                        | Text alignment.                                                             |
-| `inputmode?`        | `'none' \| 'text' \| 'tel' \| 'url' \| 'email' \| 'numeric' \| 'decimal' \| 'search'` | `'decimal'`                       | Native inputmode.                                                           |
-| `required?`         | `boolean`                                                                             | `false`                           | Whether required.                                                           |
-| `ariaLabelledby?`   | `string`                                                                              | `''`                              | Id of the visible label.                                                    |
-| `ariaDescribedby?`  | `string`                                                                              | `''`                              | Id of the hint or error text.                                               |
-| `invalid?`          | `boolean`                                                                             | `false`                           | Invalid state, sets aria-invalid.                                           |
-| `valueOnClear?`     | `InputNumberValueOnClear`                                                             | `null`                            | Value to restore when cleared; null keeps it empty.                         |
-| `id?`               | `string`                                                                              | `—`                               | Native id used for label association.                                       |
-| `name?`             | `string`                                                                              | `—`                               | Native name used for form submission.                                       |
-| `ariaLabel?`        | `string`                                                                              | `—`                               | Accessible name of the input.                                               |
-| `increaseLabel?`    | `string`                                                                              | `''`                              | Accessible name of the increase control.                                    |
-| `decreaseLabel?`    | `string`                                                                              | `''`                              | Accessible name of the decrease control.                                    |
+| Prop                | Type                                                                                  | Default     | Description                                                                 |
+| ------------------- | ------------------------------------------------------------------------------------- | ----------- | --------------------------------------------------------------------------- |
+| `modelValue?`       | `number \| null`                                                                      | `0`         | Current value; null means empty.                                            |
+| `min?`              | `number`                                                                              | `0`         | Minimum value.                                                              |
+| `max?`              | `number`                                                                              | `100`       | Maximum value.                                                              |
+| `step?`             | `number`                                                                              | `1`         | Increment step.                                                             |
+| `stepStrictly?`     | `boolean`                                                                             | `false`     | Only allow multiples of step.                                               |
+| `precision?`        | `number`                                                                              | `—`         | Decimal precision; derived from step when omitted.                          |
+| `disabled?`         | `boolean`                                                                             | `false`     | Disabled state.                                                             |
+| `readonly?`         | `boolean`                                                                             | `false`     | Readonly state.                                                             |
+| `clearable?`        | `boolean`                                                                             | `false`     | Show a clear button when a value is present; clearing applies valueOnClear. |
+| `clearLabel?`       | `string`                                                                              | `''`        | Accessible name for the clear button.                                       |
+| `size?`             | `InputNumberSize`                                                                     | `'md'`      | Size token; falls back to the global config, then md.                       |
+| `controls?`         | `boolean`                                                                             | `true`      | Show increment and decrement controls.                                      |
+| `controlsPosition?` | `InputNumberControlsPosition`                                                         | `'both'`    | Control placement: both sides or stacked on the right.                      |
+| `placeholder?`      | `string`                                                                              | `''`        | Placeholder text when empty.                                                |
+| `align?`            | `'start' \| 'center' \| 'end'`                                                        | `'center'`  | Text alignment.                                                             |
+| `inputmode?`        | `'none' \| 'text' \| 'tel' \| 'url' \| 'email' \| 'numeric' \| 'decimal' \| 'search'` | `'decimal'` | Native inputmode.                                                           |
+| `required?`         | `boolean`                                                                             | `false`     | Whether required.                                                           |
+| `ariaLabelledby?`   | `string`                                                                              | `''`        | Id of the visible label.                                                    |
+| `ariaDescribedby?`  | `string`                                                                              | `''`        | Id of the hint or error text.                                               |
+| `invalid?`          | `boolean`                                                                             | `false`     | Invalid state, sets aria-invalid.                                           |
+| `valueOnClear?`     | `InputNumberValueOnClear`                                                             | `null`      | Value to restore when cleared; null keeps it empty.                         |
+| `id?`               | `string`                                                                              | `''`        | Native id used for label association.                                       |
+| `name?`             | `string`                                                                              | `''`        | Native name used for form submission.                                       |
+| `ariaLabel?`        | `string`                                                                              | `''`        | Accessible name of the input.                                               |
+| `increaseLabel?`    | `string`                                                                              | `''`        | Accessible name of the increase control.                                    |
+| `decreaseLabel?`    | `string`                                                                              | `''`        | Accessible name of the decrease control.                                    |
 
 ### Events
 
