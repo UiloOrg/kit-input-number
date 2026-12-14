@@ -16,7 +16,7 @@
 - 分类：表单
 - 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-input-number](https://github.com/UiloOrg/kit-input-number)
-- 文档：[uilo.dev/zh-CN/components/input-number](https://uilo.dev/zh-CN/components/input-number)
+- 文档：[uiloorg.github.io/kit/zh-CN/components/input-number](https://uiloorg.github.io/kit/zh-CN/components/input-number)
 
 ## 安装
 

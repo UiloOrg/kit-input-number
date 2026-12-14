@@ -13,10 +13,10 @@ English | [简体中文](https://github.com/UiloOrg/kit-input-number/blob/main/R
 
 Numeric input with configurable step, precision, bounds, alignment, validation, native form attributes and optional controls on one or both sides.
 
-- Category：Form
-- Since：0.1.0
-- Repository：[UiloOrg/kit-input-number](https://github.com/UiloOrg/kit-input-number)
-- Documentation：[uilo.dev/components/input-number](https://uilo.dev/components/input-number)
+- Category: Form
+- Since: 0.1.0
+- Repository: [UiloOrg/kit-input-number](https://github.com/UiloOrg/kit-input-number)
+- Documentation: [uiloorg.github.io/kit/components/input-number](https://uiloorg.github.io/kit/components/input-number)
 
 ## Install
 
