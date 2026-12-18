@@ -2,7 +2,7 @@ import { UiloConfigProvider } from '@uilo/kit-config';
 import { h } from 'vue';
 import { mount } from '@vue/test-utils';
 import { nextTick } from 'vue';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import { UInputNumber } from '../src';
 
@@ -248,5 +248,44 @@ describe('UInputNumber accessibility and layout', () => {
     vm.blur();
     expect(document.activeElement).not.toBe(field);
     wrapper.unmount();
+  });
+
+  it('空值时减少从 min 开始', async () => {
+    const wrapper = mount(UInputNumber, { props: { modelValue: null, min: 3 } });
+    await controls(wrapper)[0]?.trigger('click');
+    expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([3]);
+    expect(wrapper.emitted('change')?.[0]).toEqual([3]);
+  });
+
+  it('Enter 提交草稿并阻止默认行为', async () => {
+    const wrapper = mount(UInputNumber, { props: { modelValue: 6 } });
+    const field = input(wrapper);
+    (field.element as HTMLInputElement).value = '8';
+    await field.trigger('input');
+    expect(wrapper.emitted('update:modelValue')).toBeUndefined();
+
+    const event = new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true });
+    field.element.dispatchEvent(event);
+    await nextTick();
+    expect(event.defaultPrevented).toBe(true);
+    expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([8]);
+    expect((field.element as HTMLInputElement).value).toBe('8');
+  });
+
+  it('按住按钮后延迟连续增减，松开后停止', async () => {
+    const wrapper = mount(UInputNumber, { props: { modelValue: 1, max: 100 } });
+    try {
+      const increase = controls(wrapper)[1]!;
+      await increase.trigger('pointerdown');
+      await vi.waitFor(
+        () => expect(wrapper.emitted('update:modelValue')?.length ?? 0).toBeGreaterThanOrEqual(2),
+        { timeout: 2000 },
+      );
+      await increase.trigger('pointerup');
+      const emittedCount = wrapper.emitted('update:modelValue')?.length ?? 0;
+      expect(emittedCount).toBeGreaterThanOrEqual(2);
+    } finally {
+      wrapper.unmount();
+    }
   });
 });
