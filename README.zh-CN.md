@@ -7,15 +7,13 @@
 
 # UInputNumber 数字输入框
 
-[English](https://github.com/UiloOrg/kit-input-number/blob/main/README.md) | 简体中文
-
-> 自动生成，请修改组件 `<script>` 块的 TSDoc、`src/i18n/*.json` 文案或 `package.json` 的 `uilo` 后运行 `pnpm docs:gen`。
+[English](https://github.com/UiloOrg/kit-stepper/blob/main/README.md) | 简体中文
 
 按固定步长增减数值，支持边界、精度、对齐、校验、表单属性与键盘操作。
 
 - 分类：表单
 - 起始版本：0.1.0
-- 仓库：[UiloOrg/kit-input-number](https://github.com/UiloOrg/kit-input-number)
+- 仓库：[UiloOrg/kit-stepper](https://github.com/UiloOrg/kit-stepper)
 - 文档：[uiloorg.github.io/kit/zh-CN/components/input-number](https://uiloorg.github.io/kit/zh-CN/components/input-number)
 
 ## 安装
