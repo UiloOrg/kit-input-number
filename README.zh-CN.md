@@ -7,12 +7,12 @@
 
 # UInputNumber 数字输入框
 
-[English](https://github.com/UiloOrg/kit-stepper/blob/main/README.md) | 简体中文
+[English](https://github.com/UiloOrg/kit-input-number/blob/main/README.md) | 简体中文
 
 按固定步长增减数值，支持边界、精度、对齐、校验、表单属性与键盘操作。
 
 - 分类：表单
-- 仓库：[UiloOrg/kit-stepper](https://github.com/UiloOrg/kit-stepper)
+- 仓库：[UiloOrg/kit-input-number](https://github.com/UiloOrg/kit-input-number)
 - 文档：[uiloorg.github.io/kit/zh-CN/components/input-number](https://uiloorg.github.io/kit/zh-CN/components/input-number)
 
 ## 安装

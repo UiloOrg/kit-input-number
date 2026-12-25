@@ -7,12 +7,12 @@
 
 # UInputNumber Number input
 
-English | [简体中文](https://github.com/UiloOrg/kit-stepper/blob/main/README.zh-CN.md)
+English | [简体中文](https://github.com/UiloOrg/kit-input-number/blob/main/README.zh-CN.md)
 
 Numeric input with configurable step, precision, bounds, alignment, validation, native form attributes and optional controls on one or both sides.
 
 - Category: Form
-- Repository: [UiloOrg/kit-stepper](https://github.com/UiloOrg/kit-stepper)
+- Repository: [UiloOrg/kit-input-number](https://github.com/UiloOrg/kit-input-number)
 - Documentation: [uiloorg.github.io/kit/components/input-number](https://uiloorg.github.io/kit/components/input-number)
 
 ## Install

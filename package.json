@@ -78,7 +78,7 @@
   "prettier": "@uilo/config/prettier",
   "repository": {
     "type": "git",
-    "url": "https://github.com/UiloOrg/kit-stepper.git"
+    "url": "https://github.com/UiloOrg/kit-input-number.git"
   },
   "publishConfig": {
     "access": "public"
